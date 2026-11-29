@@ -1,0 +1,13 @@
+{
+  "dimensions": 10,
+  "ordinary_arrow_requirements": 19,
+  "replacement": "lower left-journal diameter endpoint replaced by filled datum A triangle",
+  "datum_boundary": [
+    [
+      100,
+      195
+    ]
+  ],
+  "arrow_issues": [],
+  "all_demo_numeric_values_preserved": true
+}

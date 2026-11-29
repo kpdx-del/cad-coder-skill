@@ -229,11 +229,8 @@ class TestRepairAndDemo(unittest.TestCase):
         d=demo.build()
         findings = audit_drawing(d.modelspace(), chains=demo.CHAINS)
         self.assertEqual([i for i in findings if i["severity"] == "error"], [])
-        # The existing demo axis crosses the stacked diameter text envelope.
-        # Keep this visible warning until the enlarged preview is reviewed.
         warnings = [i for i in findings if i["severity"] == "warning"]
-        self.assertEqual([i["code"] for i in warnings], ["TEXT_CENTERLINE_OVERLAP"])
-        self.assertEqual(d.entitydb[warnings[0]["entity"]].get_measurement(), 40)
+        self.assertEqual(warnings, [])
         self.assertEqual(check_dimension_chain(demo.CHAINS["shaft_axis"]),[])
         # Verify real source/section positions; no independent hard-coded x.
         from drawing_layout import layout_data

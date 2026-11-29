@@ -1,0 +1,85 @@
+{
+  "baseline_missing_segments": [
+    "missing chamfer projection segment 1",
+    "missing chamfer projection segment 2"
+  ],
+  "reopened_missing_segments": [],
+  "dimensions_before": [
+    "φ50H7/p6",
+    "φ23p6",
+    "φ72H7/f9",
+    "φ72H7",
+    "φ30k6",
+    "φ45k6",
+    "φ100H7",
+    "φ35p6",
+    "φ100H7/f9"
+  ],
+  "dimensions_after": [
+    "φ50H7/p6",
+    "φ23p6",
+    "φ72H7/f9",
+    "φ72H7",
+    "φ30k6",
+    "φ45k6",
+    "φ100H7",
+    "φ35p6",
+    "φ100H7/f9"
+  ],
+  "arrows": [],
+  "drawing_audit": [
+    {
+      "code": "TEXT_LINE_COLLISION",
+      "severity": "error",
+      "entity": "197",
+      "message": "Line crosses text/clearance: φ50H7/p6",
+      "location": [
+        212.09967195385727,
+        157.84000000000003,
+        233.18032804614276,
+        161.34000000000003
+      ],
+      "basis": "Declared drawing inputs and geometry; see references/checking.md",
+      "suggestion": "Reposition the annotation group; line entity=550"
+    },
+    {
+      "code": "TEXT_LINE_COLLISION",
+      "severity": "error",
+      "entity": "35E",
+      "message": "Line crosses text/clearance: φ72H7/f9",
+      "location": [
+        131.61117880317232,
+        221.40000000000003,
+        151.82882119682768,
+        224.90000000000003
+      ],
+      "basis": "Declared drawing inputs and geometry; see references/checking.md",
+      "suggestion": "Reposition the annotation group; line entity=23D"
+    },
+    {
+      "code": "CHAIN_REVIEW",
+      "severity": "review",
+      "entity": null,
+      "message": "Declare functional chains before certifying dimension completeness",
+      "location": null,
+      "basis": "Declared drawing inputs and geometry; see references/checking.md",
+      "suggestion": ""
+    },
+    {
+      "code": "SEMANTICS_REVIEW",
+      "severity": "review",
+      "entity": null,
+      "message": "No semantic annotations: external DXF requires feature review",
+      "location": null,
+      "basis": "Declared drawing inputs and geometry; see references/checking.md",
+      "suggestion": ""
+    }
+  ],
+  "added_lines": 2,
+  "input_shaft": "No end chamfer exists in prior contour or source; unchanged",
+  "pending": [
+    "gear mesh line identity and section ownership",
+    "bearing/case outlines require independent review"
+  ],
+  "status": "local chamfer correction passed; not complete assembly acceptance"
+}

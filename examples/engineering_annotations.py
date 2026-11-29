@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import ezdxf
 from sketch_helpers import (new_doc, dim_linear, chamfer_note, roughness_symbol,
                            datum_symbol, feature_control_frame, cutting_marks, section_axes)
-from typography import add_text
+from typography import add_text, text_rect
 from sheet import draw_sheet
 from drawing_checks import assert_ready, audit_drawing
 from drawing_layout import choose_position, group_bounds
@@ -88,7 +88,9 @@ def build():
              (125,12.5),(125,-12.5),(90,-12.5),(90,-20),(40,-20),(40,-15),(2,-15)]
     shaft_profile=[(ox+x,oy+y) for x,y in outline]
     shaft_outline=m.add_lwpolyline(shaft_profile,close=True)
-    m.add_line((ox-5,oy),(ox+130,oy),dxfattribs={"layer":"CENTER"})
+    # Intersection circle between the chamfer cone and the full cylinder.
+    # Its side projection spans the post-chamfer diameter.
+    m.add_line((ox+2,oy-15),(ox+2,oy+15))
     slot(m,ox+7,oy,24,8)
     slot(m,ox+98,oy,20,6)
     dim_linear(m,shaft_profile[0],(ox+40,oy-15),shaft_profile[0][1]-(oy-40),
@@ -99,13 +101,20 @@ def build():
     # Middle length 50 is derived from total - two functional end lengths.
     # Full diameter exists at the two post-chamfer silhouette corners.
     # Keep the dimension line at ox-25 using the actual lower corner.
-    dim_linear(m,shaft_profile[-1],shaft_profile[2],shaft_profile[-1][0]-(ox-25),angle=90,text="%%c<>",
-               upper=0,lower=-.021,witness_geometry=shaft_outline)
-    # Both ordinary arrows remain. Datum connects further down the SAME size line.
-    datum_y=oy-30
-    m.add_line((ox-25,oy-15),(ox-25,datum_y),dxfattribs={"layer":"DIM"})
-    datum_symbol(m,(ox-25,datum_y),"A")
-    dim_linear(m,(ox+55,oy-20),(ox+55,oy+20),0,angle=90,text="%%c<>",upper=.042,lower=.026)
+    left=dim_linear(m,shaft_profile[-1],shaft_profile[2],shaft_profile[-1][0]-(ox-25),angle=90,text="%%c<>",
+               upper=0,lower=-.021,witness_geometry=shaft_outline,suppress_arrow=1)
+    # Cover the complete 4.9mm triangle base beyond the dimension line.
+    left.update({"dimexe":3})
+    left.render()
+    # Datum A is the left journal axis. Its triangle replaces the lower
+    # diameter arrow at the actual extension-line intersection, not below it.
+    datum_symbol(m,(ox-25,oy-15),"A")
+    middle=dim_linear(m,(ox+55,oy-20),(ox+55,oy+20),0,angle=90,text="%%c<>",upper=.042,lower=.026)
+    bounds=[text_rect(t) for t in middle.dimension.virtual_entities() if t.dxftype() in ("TEXT","MTEXT")]
+    left=min(b[0] for b in bounds)-1
+    right=max(b[2] for b in bounds)+1
+    for start,end in ((ox-5,left),(right,ox+130)):
+        m.add_line((start,oy),(end,oy),dxfattribs={"layer":"CENTER"})
     dim_linear(m,(ox+125,oy-12.5),(ox+125,oy+12.5),-25,angle=90,text="%%c<>",upper=0,lower=-.021)
     chamfer_note(m,(ox-18,oy+34),target=(ox+2,oy+15),elbow=(ox+21,oy+34),
                  chamfer_edge=((ox,oy+13),(ox+2,oy+15)))

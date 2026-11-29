@@ -1,0 +1,62 @@
+{
+  "dimensions_before": [
+    "φ50H7/p6",
+    "φ23p6",
+    "φ72H7/f9",
+    "φ72H7",
+    "φ30k6",
+    "φ45k6",
+    "φ100H7",
+    "φ35p6",
+    "φ100H7/f9"
+  ],
+  "dimensions_after": [
+    "φ50H7/p6",
+    "φ23p6",
+    "φ72H7/f9",
+    "φ72H7",
+    "φ30k6",
+    "φ45k6",
+    "φ100H7",
+    "φ35p6",
+    "φ100H7/f9"
+  ],
+  "arrow_issues": [],
+  "chamfer_issues": [],
+  "drawing_audit": [
+    {
+      "code": "TEXT_LINE_COLLISION",
+      "severity": "error",
+      "entity": "35E",
+      "message": "Line crosses text/clearance: φ72H7/f9",
+      "location": [
+        131.61117880317232,
+        221.40000000000003,
+        151.82882119682768,
+        224.90000000000003
+      ],
+      "basis": "Declared drawing inputs and geometry; see references/checking.md",
+      "suggestion": "Reposition the annotation group; line entity=23D"
+    },
+    {
+      "code": "CHAIN_REVIEW",
+      "severity": "review",
+      "entity": null,
+      "message": "Declare functional chains before certifying dimension completeness",
+      "location": null,
+      "basis": "Declared drawing inputs and geometry; see references/checking.md",
+      "suggestion": ""
+    },
+    {
+      "code": "SEMANTICS_REVIEW",
+      "severity": "review",
+      "entity": null,
+      "message": "No semantic annotations: external DXF requires feature review",
+      "location": null,
+      "basis": "Declared drawing inputs and geometry; see references/checking.md",
+      "suggestion": ""
+    }
+  ],
+  "mesh_layout": "NTS x445(left big gear tip), x451(pitch), x457(right pinion tip); y353..469",
+  "status": "local revision for user visual review; not full assembly acceptance"
+}
