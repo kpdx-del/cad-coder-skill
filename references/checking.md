@@ -50,6 +50,26 @@ if issues:
 
 框格文字宽度由实际字体计算，原始单位/偏差数据不因布局修改。任意外来DXF、不同标准版本、所有14项公差及复杂修饰符的完整语义，仍需有依据的人工复核。空问题列表不等于全部合规。
 
+## 显式布局与投影检查
+
+`layout_checks.py`提供三个**需调用者提供适用范围/预期值**的附加检查，返回相同结构的问题列表；没有自动接入所有`audit_drawing`调用，不把未知图形的设计意图补猜出来：
+
+- `audit_nested_dimension_order(msp, handles)`：指定同一视图的原生直线尺寸句柄。对同向、同侧、共起点或终点的嵌套范围，短尺寸在长尺寸外侧时警告`DIMENSION_ORDER`。不同侧、无包含关系、等长或不同方向不按此项报错。这只是局部尺寸层次检查，不是所有线段交叉的通用判错器。
+- `audit_required_segments(msp, expected, layers=("0",))`：按**独立的要素/投影方案**声明应有可见直线端点对，检查模型空间LINE/无圆弧多段线的共线覆盖；允许分段连接。尺寸、剖面线和中心线不能代替轮廓；缺失报`MISSING_PROJECTED_EDGE`。不自动推测轴肩，更不把圆角/退刀槽强行变成直线；块内实体、曲线及其他图层须先另行核查。
+- `audit_rendered_deviations(msp, expected)`：预期映射为`{dimension_handle: (upper, lower)}`，值从题面/参数取得，不从生成样式反向复制。解析保存的原生尺寸块MTEXT堆叠，检查转义及有符号数值，失败报`DEVIATION_RENDER_MISMATCH`。这能拦截`^-`/`^+`被解码成字母的原失败；仍不代替PDF字形、字号和排版检查。
+
+这些检查不得改变测量、偏差或线条。使用示例：
+
+```python
+from layout_checks import (audit_nested_dimension_order,
+                           audit_required_segments, audit_rendered_deviations)
+issues += audit_nested_dimension_order(msp, selected_view_dimension_handles)
+issues += audit_required_segments(msp, declared_projection_edges)
+issues += audit_rendered_deviations(msp, deviations_from_input)
+```
+
+CASE-A1原失败的尺寸层次、闭轮廓但漏轴肩、错误caret堆叠，以及相反端点/不同侧/隐藏线反例，见`tests/test_layout_checks.py`。截图所说“小线残缺”仍须放大定位：正常尺寸界线起点间隙、伸出量、文字避让和点画线节奏不等于几何破损；真实缺边与无意义的孤立尾巴分别处理。
+
 ## 九类截图的回归要求
 
 起线留白与意外断线分开；字母不能压倒角引线；外置数字在线上方；竖直数字在线左侧且箭头齐全；剖切与粗糙度分区；上下标识镜像；缺箭头与明确基准替代分开；断面与剖切位置共线；框格/引线避开标题栏。test_layout.py通过人为移动/破坏图元验证检查能报错，正常连接不得误报。

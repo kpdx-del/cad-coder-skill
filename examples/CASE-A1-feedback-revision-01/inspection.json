@@ -1,0 +1,583 @@
+{
+  "result": "pass",
+  "dimension_count": 12,
+  "filled_arrow_count": 24,
+  "dimensions": [
+    {
+      "handle": "B0",
+      "measurement": 40.0,
+      "overrides": {},
+      "arrows": [
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            145.0,
+            130.0,
+            0.0
+          ],
+          "body_direction_along_measurement": 2.496880847194612,
+          "outside": false
+        },
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            185.0,
+            130.0,
+            0.0
+          ],
+          "body_direction_along_measurement": -2.496880847194612,
+          "outside": false
+        }
+      ],
+      "texts": [
+        {
+          "text": "40",
+          "rect": [
+            162.09320089955023,
+            130.8,
+            167.90679910044977,
+            134.3
+          ]
+        }
+      ],
+      "defpoint": [
+        145.0,
+        130.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "C0",
+      "measurement": 35.0,
+      "overrides": {},
+      "arrows": [
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            235.0,
+            130.0,
+            0.0
+          ],
+          "body_direction_along_measurement": 2.5,
+          "outside": false
+        },
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            270.0,
+            130.0,
+            0.0
+          ],
+          "body_direction_along_measurement": -2.5,
+          "outside": false
+        }
+      ],
+      "texts": [
+        {
+          "text": "35",
+          "rect": [
+            249.78735382308847,
+            130.8,
+            255.21264617691153,
+            134.3
+          ]
+        }
+      ],
+      "defpoint": [
+        235.0,
+        130.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "CF",
+      "measurement": 125.0,
+      "overrides": {},
+      "arrows": [
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            145.0,
+            115.0,
+            0.0
+          ],
+          "body_direction_along_measurement": 2.499980000239997,
+          "outside": false
+        },
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            270.0,
+            115.0,
+            0.0
+          ],
+          "body_direction_along_measurement": -2.499980000239997,
+          "outside": false
+        }
+      ],
+      "texts": [
+        {
+          "text": "125",
+          "rect": [
+            203.8205247376312,
+            115.8,
+            211.1794752623688,
+            119.3
+          ]
+        }
+      ],
+      "defpoint": [
+        145.0,
+        115.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "DE",
+      "measurement": 24.0,
+      "overrides": {},
+      "arrows": [
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            152.0,
+            207.0,
+            0.0
+          ],
+          "body_direction_along_measurement": 2.5,
+          "outside": false
+        },
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            176.0,
+            207.0,
+            0.0
+          ],
+          "body_direction_along_measurement": -2.5,
+          "outside": false
+        }
+      ],
+      "texts": [
+        {
+          "text": "24",
+          "rect": [
+            161.09320089955023,
+            207.8,
+            166.90679910044977,
+            211.3
+          ]
+        }
+      ],
+      "defpoint": [
+        152.0,
+        207.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "ED",
+      "measurement": 20.0,
+      "overrides": {},
+      "arrows": [
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            243.0,
+            207.0,
+            0.0
+          ],
+          "body_direction_along_measurement": 2.5,
+          "outside": false
+        },
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            263.0,
+            207.0,
+            0.0
+          ],
+          "body_direction_along_measurement": -2.5,
+          "outside": false
+        }
+      ],
+      "texts": [
+        {
+          "text": "20",
+          "rect": [
+            250.28735382308847,
+            207.8,
+            255.71264617691153,
+            211.3
+          ]
+        }
+      ],
+      "defpoint": [
+        243.0,
+        207.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "FC",
+      "measurement": 7.0,
+      "overrides": {
+        "dimtmove": 2
+      },
+      "arrows": [
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            145.0,
+            142.0,
+            0.0
+          ],
+          "body_direction_along_measurement": -1.185249557587544,
+          "outside": true
+        },
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            152.0,
+            142.0,
+            0.0
+          ],
+          "body_direction_along_measurement": 1.185249557587544,
+          "outside": true
+        }
+      ],
+      "texts": [
+        {
+          "text": "7",
+          "rect": [
+            137.64117691154422,
+            142.8,
+            140.35882308845578,
+            146.3
+          ]
+        }
+      ],
+      "defpoint": [
+        145.0,
+        142.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "10E",
+      "measurement": 7.0,
+      "overrides": {
+        "dimtmove": 2
+      },
+      "arrows": [
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            263.0,
+            142.0,
+            0.0
+          ],
+          "body_direction_along_measurement": -1.221508422329608,
+          "outside": true
+        },
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            270.0,
+            142.0,
+            0.0
+          ],
+          "body_direction_along_measurement": 1.221508422329608,
+          "outside": true
+        }
+      ],
+      "texts": [
+        {
+          "text": "7",
+          "rect": [
+            275.6411769115442,
+            142.8,
+            278.3588230884558,
+            146.3
+          ]
+        }
+      ],
+      "defpoint": [
+        263.0,
+        142.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "120",
+      "measurement": 8.0,
+      "overrides": {
+        "dimtmove": 2
+      },
+      "arrows": [
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            182.5,
+            166.0,
+            0.0
+          ],
+          "body_direction_along_measurement": -2.5,
+          "outside": true
+        },
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            182.5,
+            174.0,
+            0.0
+          ],
+          "body_direction_along_measurement": 2.5,
+          "outside": true
+        }
+      ],
+      "texts": [
+        {
+          "text": "8",
+          "rect": [
+            178.2,
+            178.64117691154422,
+            181.7,
+            181.35882308845578
+          ]
+        }
+      ],
+      "defpoint": [
+        182.5,
+        166.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "132",
+      "measurement": 6.0,
+      "overrides": {
+        "dimtmove": 2
+      },
+      "arrows": [
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            277.0,
+            167.0,
+            0.0
+          ],
+          "body_direction_along_measurement": -2.5,
+          "outside": true
+        },
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            277.0,
+            173.0,
+            0.0
+          ],
+          "body_direction_along_measurement": 2.5,
+          "outside": true
+        }
+      ],
+      "texts": [
+        {
+          "text": "6",
+          "rect": [
+            272.7,
+            178.64117691154422,
+            276.2,
+            181.35882308845578
+          ]
+        }
+      ],
+      "defpoint": [
+        277.0,
+        167.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "144",
+      "measurement": 30.0,
+      "overrides": {
+        "dimpost": "φ<>",
+        "dimtol": 1,
+        "dimlim": 0,
+        "dimtp": 0.0,
+        "dimtm": 0.021,
+        "dimtfac": 0.7142857142857143,
+        "dimtdec": 3
+      },
+      "arrows": [
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            100.0,
+            155.0,
+            0.0
+          ],
+          "body_direction_along_measurement": 2.5,
+          "outside": false
+        },
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            100.0,
+            185.0,
+            0.0
+          ],
+          "body_direction_along_measurement": -2.5,
+          "outside": false
+        }
+      ],
+      "texts": [
+        {
+          "text": "\\A0;φ30{\\H0.71428571x;\\S0^ -0.021;}",
+          "rect": [
+            93.20000003599999,
+            159.9303448275862,
+            99.2,
+            180.0696551724138
+          ]
+        }
+      ],
+      "defpoint": [
+        100.0,
+        155.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "153",
+      "measurement": 40.0,
+      "overrides": {
+        "dimpost": "φ<>",
+        "dimtol": 1,
+        "dimlim": 0,
+        "dimtp": 0.042,
+        "dimtm": -0.026,
+        "dimtfac": 0.7142857142857143,
+        "dimtdec": 3
+      },
+      "arrows": [
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            319.0,
+            150.0,
+            0.0
+          ],
+          "body_direction_along_measurement": 2.5,
+          "outside": false
+        },
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            319.0,
+            190.0,
+            0.0
+          ],
+          "body_direction_along_measurement": -2.5,
+          "outside": false
+        }
+      ],
+      "texts": [
+        {
+          "text": "\\A0;φ40{\\H0.71428571x;\\S+0.042^ +0.026;}",
+          "rect": [
+            312.200000036,
+            159.4597676161919,
+            318.20000000000005,
+            180.5402323838081
+          ]
+        }
+      ],
+      "defpoint": [
+        319.0,
+        150.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "162",
+      "measurement": 25.0,
+      "overrides": {
+        "dimpost": "φ<>",
+        "dimtol": 1,
+        "dimlim": 0,
+        "dimtp": 0.0,
+        "dimtm": 0.021,
+        "dimtfac": 0.7142857142857143,
+        "dimtdec": 3
+      },
+      "arrows": [
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            292.0,
+            157.5,
+            0.0
+          ],
+          "body_direction_along_measurement": 2.5,
+          "outside": false
+        },
+        {
+          "triangle_area": 1.0274936482751684,
+          "tip": [
+            292.0,
+            182.5,
+            0.0
+          ],
+          "body_direction_along_measurement": -2.5,
+          "outside": false
+        }
+      ],
+      "texts": [
+        {
+          "text": "\\A0;φ25{\\H0.71428571x;\\S0^ -0.021;}",
+          "rect": [
+            285.200000036,
+            159.9303448275862,
+            291.20000000000005,
+            180.0696551724138
+          ]
+        }
+      ],
+      "defpoint": [
+        292.0,
+        157.5,
+        0.0
+      ]
+    }
+  ],
+  "layout_checks": [],
+  "contour_closed": true,
+  "duplicate_outline_segments": [],
+  "centerline_entity_count": 1,
+  "centerline_extent_mm": [
+    139,
+    276
+  ],
+  "pdf_mm": [
+    419.999988132053,
+    297.0000023735894
+  ],
+  "scale": "1:1",
+  "original_98_retained_in_spec_only": true,
+  "right_end_distance_formula": "125-98-20=7 nominal; no new tolerances",
+  "notes": [
+    "PDF at 200 dpi and both detailed crops visually inspected",
+    "SEMANTICS_REVIEW is retained; no geometric tolerance invented",
+    "No AutoCAD/SolidWorks interactive compatibility test",
+    "φ is explicit ISOCP U+03C6 glyph choice for this revision, not a universal standard claim"
+  ],
+  "sha256": {
+    "CASE-A1-200dpi.png": "1a3d305887019d7e0ac048d4dc08a7b8165503d536fd6de0f28d8cc2f68ec449",
+    "CASE-A1.dxf": "a202eeb9dc8b58ef24cd18444b4f3cfe668d529d80497d63d239d06ae15e2703",
+    "CASE-A1.pdf": "6f8d2314b582a0f17075a4b2eef6719fce7ee92cabcbd86fdfa3a072239a9d31",
+    "detail-left.png": "243fd23adc21402e4ad38109472589199116aebfb255ba8651ccfb12bff45ba9",
+    "detail-right.png": "ed13344d227affbf12f6ae0f63b8c2eb2a516cc0bfba0c31b21110731839b92c"
+  }
+}
