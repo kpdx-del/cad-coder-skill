@@ -9,9 +9,33 @@ import ezdxf
 from sketch_helpers import new_doc, dim_linear
 from layout_checks import (audit_nested_dimension_order, audit_required_segments,
                            audit_rendered_deviations)
+from typography import text_rect
 
 
 class TestDeclaredLayoutChecks(unittest.TestCase):
+    def test_external_width_tail_does_not_close_against_witness(self):
+        root = Path(__file__).resolve().parents[1] / "examples"
+        def inspect(revision):
+            doc = ezdxf.readfile(root / revision / "drawing.dxf")
+            dims = list(doc.modelspace().query("DIMENSION"))
+            six = next(d for d in dims if abs(d.get_measurement()-6)<1e-6)
+            diameter = next(d for d in dims if abs(d.get_measurement()-25)<1e-6)
+            block = doc.blocks[six.dxf.geometry]
+            x = six.dxf.defpoint.x
+            tail = [e for e in block.query("LINE") if abs(e.dxf.start.x-x)<1e-6
+                    and abs(e.dxf.end.x-x)<1e-6]
+            top = max(max(e.dxf.start.y, e.dxf.end.y) for e in tail)
+            neighbor = max(diameter.dxf.defpoint2.y, diameter.dxf.defpoint3.y)
+            bounds = text_rect(block.query("MTEXT").first)
+            self.assertGreater(bounds[1], max(six.dxf.defpoint2.y, six.dxf.defpoint3.y))
+            self.assertEqual(len(list(block.query("INSERT"))), 2)
+            return neighbor-top, [round(d.get_measurement(), 6) for d in dims]
+        old_gap, old_values = inspect("CASE-A1-feedback-revision-01")
+        new_gap, new_values = inspect("CASE-A1-feedback-revision-02")
+        self.assertLess(old_gap, 1.0)
+        self.assertGreaterEqual(new_gap, 2.0)
+        self.assertEqual(old_values, new_values)
+
     def test_actual_before_and_feedback_revision(self):
         root = Path(__file__).resolve().parents[1]
         before = ezdxf.readfile(root / "tests/fixtures/case-a1-02-before-feedback.dxf").modelspace()

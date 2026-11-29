@@ -1,0 +1,394 @@
+{
+  "units": 4,
+  "dimensions": [
+    {
+      "handle": "B0",
+      "measurement": 40.0,
+      "text": "<>",
+      "overrides": {},
+      "defpoint2": [
+        145.0,
+        157.0,
+        0.0
+      ],
+      "defpoint3": [
+        185.0,
+        155.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "C0",
+      "measurement": 35.0,
+      "text": "<>",
+      "overrides": {},
+      "defpoint2": [
+        235.0,
+        157.5,
+        0.0
+      ],
+      "defpoint3": [
+        270.0,
+        157.5,
+        0.0
+      ]
+    },
+    {
+      "handle": "CF",
+      "measurement": 125.0,
+      "text": "<>",
+      "overrides": {},
+      "defpoint2": [
+        145.0,
+        157.0,
+        0.0
+      ],
+      "defpoint3": [
+        270.0,
+        157.5,
+        0.0
+      ]
+    },
+    {
+      "handle": "DE",
+      "measurement": 24.0,
+      "text": "<>",
+      "overrides": {},
+      "defpoint2": [
+        152.0,
+        170.0,
+        0.0
+      ],
+      "defpoint3": [
+        176.0,
+        170.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "ED",
+      "measurement": 20.0,
+      "text": "<>",
+      "overrides": {},
+      "defpoint2": [
+        243.0,
+        170.0,
+        0.0
+      ],
+      "defpoint3": [
+        263.0,
+        170.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "FC",
+      "measurement": 7.0,
+      "text": "<>",
+      "overrides": {
+        "dimtmove": 2
+      },
+      "defpoint2": [
+        145.0,
+        157.0,
+        0.0
+      ],
+      "defpoint3": [
+        152.0,
+        170.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "10E",
+      "measurement": 7.0,
+      "text": "<>",
+      "overrides": {
+        "dimtmove": 2
+      },
+      "defpoint2": [
+        263.0,
+        170.0,
+        0.0
+      ],
+      "defpoint3": [
+        270.0,
+        157.5,
+        0.0
+      ]
+    },
+    {
+      "handle": "120",
+      "measurement": 8.0,
+      "text": "<>",
+      "overrides": {
+        "dimtmove": 2
+      },
+      "defpoint2": [
+        172.0,
+        166.0,
+        0.0
+      ],
+      "defpoint3": [
+        172.0,
+        174.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "132",
+      "measurement": 6.0,
+      "text": "<>",
+      "overrides": {
+        "dimtmove": 2
+      },
+      "defpoint2": [
+        260.0,
+        167.0,
+        0.0
+      ],
+      "defpoint3": [
+        260.0,
+        173.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "144",
+      "measurement": 30.0,
+      "text": "<>",
+      "overrides": {
+        "dimpost": "φ<>",
+        "dimtol": 1,
+        "dimlim": 0,
+        "dimtp": 0.0,
+        "dimtm": 0.021,
+        "dimtfac": 0.7142857142857143,
+        "dimtdec": 3
+      },
+      "defpoint2": [
+        147.0,
+        155.0,
+        0.0
+      ],
+      "defpoint3": [
+        147.0,
+        185.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "153",
+      "measurement": 40.0,
+      "text": "<>",
+      "overrides": {
+        "dimpost": "φ<>",
+        "dimtol": 1,
+        "dimlim": 0,
+        "dimtp": 0.042,
+        "dimtm": -0.026,
+        "dimtfac": 0.7142857142857143,
+        "dimtdec": 3
+      },
+      "defpoint2": [
+        235.0,
+        150.0,
+        0.0
+      ],
+      "defpoint3": [
+        235.0,
+        190.0,
+        0.0
+      ]
+    },
+    {
+      "handle": "162",
+      "measurement": 25.0,
+      "text": "<>",
+      "overrides": {
+        "dimpost": "φ<>",
+        "dimtol": 1,
+        "dimlim": 0,
+        "dimtp": 0.0,
+        "dimtm": 0.021,
+        "dimtfac": 0.7142857142857143,
+        "dimtdec": 3
+      },
+      "defpoint2": [
+        270.0,
+        157.5,
+        0.0
+      ],
+      "defpoint3": [
+        270.0,
+        182.5,
+        0.0
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "start": 7,
+      "length": 24,
+      "width": 8,
+      "arc_centers": [
+        11.0,
+        27.0
+      ]
+    },
+    {
+      "start": 98,
+      "length": 20,
+      "width": 6,
+      "arc_centers": [
+        101.0,
+        115.0
+      ]
+    }
+  ],
+  "styles": {
+    "CAD_TEXT": "isocp___.ttf",
+    "CAD_CJK": "simfang.ttf"
+  },
+  "axis_origin": [
+    145.0,
+    170.0
+  ],
+  "parameters": {
+    "mode": "course",
+    "part_type": "shaft",
+    "units": "mm",
+    "references": [
+      "case.txt: CASE-A1 synthetic test; no manufacturing standard certification"
+    ],
+    "conditions": {
+      "keyway": true,
+      "datum_control": false,
+      "design_fit": false
+    },
+    "required": [
+      "chamfer",
+      "keyway_start",
+      "diameter_deviations"
+    ],
+    "parameters": {
+      "diameters": {
+        "value": [
+          30,
+          40,
+          25
+        ],
+        "source": {
+          "kind": "user",
+          "statement": "case.txt three nominal diameters"
+        }
+      },
+      "axial_dimensions": {
+        "value": [
+          40,
+          35,
+          125
+        ],
+        "source": {
+          "kind": "user",
+          "statement": "case.txt independent axial lengths"
+        }
+      },
+      "middle_length": {
+        "value": 50,
+        "source": {
+          "kind": "formula",
+          "expression": "125-40-35",
+          "inputs": [
+            "axial_dimensions"
+          ]
+        }
+      },
+      "keyway_width": {
+        "value": [
+          8,
+          6
+        ],
+        "source": {
+          "kind": "user",
+          "statement": "case.txt left/right slot widths"
+        }
+      },
+      "keyway_depth": {
+        "value": [
+          4,
+          3
+        ],
+        "source": {
+          "kind": "user",
+          "statement": "case.txt left/right slot depths"
+        }
+      },
+      "keyway_length": {
+        "value": [
+          24,
+          20
+        ],
+        "source": {
+          "kind": "user",
+          "statement": "case.txt left/right overall slot lengths"
+        }
+      },
+      "keyway_start": {
+        "value": [
+          7,
+          98
+        ],
+        "source": {
+          "kind": "user",
+          "statement": "case.txt original slots measured from left end; retained as source geometry, right 98 no longer drawn"
+        }
+      },
+      "right_end_to_slot_right": {
+        "value": 7,
+        "source": {
+          "kind": "formula",
+          "expression": "125-98-20",
+          "inputs": [
+            "axial_dimensions",
+            "keyway_start",
+            "keyway_length"
+          ],
+          "statement": "user approved right-end datum conversion; no tolerance inferred"
+        }
+      },
+      "chamfer": {
+        "value": {
+          "end": "left",
+          "size": 2,
+          "angle": 45,
+          "scope": "one circumferential edge"
+        },
+        "source": {
+          "kind": "user",
+          "statement": "case.txt left full-circle chamfer"
+        }
+      },
+      "diameter_deviations": {
+        "value": [
+          [
+            0,
+            -0.021
+          ],
+          [
+            0.042,
+            0.026
+          ],
+          [
+            0,
+            -0.021
+          ]
+        ],
+        "source": {
+          "kind": "user",
+          "statement": "case.txt signed upper/lower deviations"
+        }
+      }
+    }
+  }
+}

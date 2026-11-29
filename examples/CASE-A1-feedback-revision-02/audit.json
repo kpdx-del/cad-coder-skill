@@ -1,0 +1,16 @@
+{
+  "preflight": [],
+  "arrows": [],
+  "drawing": [
+    {
+      "code": "SEMANTICS_REVIEW",
+      "severity": "review",
+      "entity": null,
+      "message": "No semantic annotations: external DXF requires feature review",
+      "location": null,
+      "basis": "Declared drawing inputs and geometry; see references/checking.md",
+      "suggestion": ""
+    }
+  ],
+  "ezdxf_audit_errors": 0
+}
