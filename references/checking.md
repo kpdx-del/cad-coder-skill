@@ -13,6 +13,12 @@
 
 `mark_annotation` 将辅助函数的说明保存在CAD_CODER XDATA，随DXF保存。导入外部文件不能凭线段猜这些信息。feature_control_frame的feature可提供kind=surface及surface_line、可选size_line；或kind=derived及size_line。目标点由target指定。
 
+## 文字与中心线避让
+
+`audit_drawing` 自动输出 `TEXT_CENTERLINE_OVERLAP` 警告，记录文字所属实体、中心线句柄和文字范围。覆盖模型空间中的 TEXT/MTEXT、原生 DIMENSION 渲染出的文字，以及 CENTER 图层或有效线型以 CENTER 开头的 LINE。忽略关闭/冻结图层和标为不可见的实体。有限线段穿过文字包围框内部才提示，允许包围框边缘 0.15 mm 的接触误差。检查与尺寸数值无关，也支持竖直、斜向中心线。
+
+警告须放大审图，确认后移动完整标注或在文字处避让中心线。包围框不是字形轮廓；斜置文字、点画线的空白段和文字背景遮罩仍需人工确认。块内中心线、曲线及其他中心线命名尚未覆盖。该检查只报告，不改几何和技术数值。
+
 ## 防止尺寸箭头被错误抑制
 
 验收要求必须独立于生成样式。不能因为脚本设置了NONE并记录blank_ends，就自动认定该端允许没有普通尺寸箭头。先明确各端保留普通箭头，还是采用有依据的基准替代/共用；后者须另查实际替代图元、落点及方向。

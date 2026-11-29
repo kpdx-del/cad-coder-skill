@@ -13,7 +13,7 @@ Based on [alexzeng2014/cad-coder-skill](https://github.com/alexzeng2014/cad-code
 2. 先按[标准版本规则](references/standards.md)：明确指定版本则服从题设；未说明则查询并采用已实施且现行的最新版，核对注日期/不注日期引用。再按[输入规则](references/inputs.md)选择课程/通用工程模式，只询问影响交付的缺失参数，每轮1—3项。按[六类专项](references/parts.md)识别条件必需项。
 3. 所有技术值记录用户给定/查表/计算/已确认建议的来源。禁止按图片比例猜精确值，禁止自动补材料、配合、公差、粗糙度等。条件不足只能交显著标记的草图，不能伪装正式图。
 4. 正式生成前调用 `drawing_checks.assert_ready(spec)`，确认独立尺寸、功能和基准。先按[条件规则](references/feature-decisions.md)区分组成/导出要素、指示方向、基准有无及倒角覆盖范围，再采用[通用标注规则](references/annotation-rules.md)和当前类别专项；不机械套所有几何公差。
-5. 生成并执行Python builder，保存DXF，重新读取并检查，再渲染整图与拥挤细节。修复后重复受影响检查；报告未覆盖的人工复核项。
+5. 生成并执行Python builder，保存DXF，重新读取并调用 `drawing_checks.audit_drawing(msp)`，再渲染整图与拥挤细节。放大复核 `TEXT_CENTERLINE_OVERLAP` 提示的文字范围与中心线；修复后重复受影响检查，报告未覆盖的人工复核项。
 
 来源索引及适用边界见 [sources.md](references/sources.md)。教材和指定/现行标准有差异时按条款说明，不把旧教材或项目偏好冒充唯一国标。教材第三章辅助解释连接关系，示例数值不能套入用户零件。
 

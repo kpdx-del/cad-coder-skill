@@ -596,6 +596,7 @@ def audit_drawing(msp, *, chains=None):
             if not all(_on_line(p, data["edge"]) for p in vertices[:2]):
                 out.append(issue("CHAMFER_DIRECTION", "Arrow-bearing segment is off chamfer extension", entity=ld.dxf.handle))
     out.extend(_text_collisions(msp))
+    out.extend(_centerline_text_collisions(msp))
     from drawing_layout import audit_layout
     out.extend(audit_layout(msp))
     out.extend(audit_fasteners(msp))
@@ -605,6 +606,85 @@ def audit_drawing(msp, *, chains=None):
         out.append(issue("CHAIN_REVIEW", "Declare functional chains before certifying dimension completeness", severity="review"))
     if not frames:
         out.append(issue("SEMANTICS_REVIEW", "No semantic annotations: external DXF requires feature review", severity="review"))
+    return out
+
+
+def _segment_crosses_text(start, end, box):
+    """Clip a finite segment to text bounds, inset to ignore edge contact."""
+    xmin, ymin, xmax, ymax = box
+    xmin += 0.15
+    ymin += 0.15
+    xmax -= 0.15
+    ymax -= 0.15
+    if xmin >= xmax or ymin >= ymax:
+        return False
+    a, b = Vec2(start), Vec2(end)
+    delta = b - a
+    if delta.magnitude < 1e-9:
+        return False
+    enter, leave = 0.0, 1.0
+    for origin, step, lower, upper in ((a.x, delta.x, xmin, xmax),
+                                        (a.y, delta.y, ymin, ymax)):
+        if abs(step) < 1e-9:
+            if not lower < origin < upper:
+                return False
+        else:
+            t1, t2 = sorted(((lower-origin)/step, (upper-origin)/step))
+            enter, leave = max(enter, t1), min(leave, t2)
+            if enter >= leave:
+                return False
+    return enter < leave
+
+
+def _centerline_text_collisions(msp):
+    """Flag centerline LINE geometry crossing text bounds, including dimensions."""
+    from typography import text_rect
+    def visible(entity):
+        if entity.dxf.get("invisible", 0):
+            return False
+        name = entity.dxf.layer
+        if name in msp.doc.layers:
+            layer = msp.doc.layers.get(name)
+            return not layer.is_off() and not layer.is_frozen()
+        return True
+    axes = []
+    for line in msp.query("LINE"):
+        if not visible(line):
+            continue
+        layer = line.dxf.layer
+        linetype = line.dxf.linetype.upper()
+        if linetype == "BYLAYER" and layer in msp.doc.layers:
+            linetype = msp.doc.layers.get(layer).dxf.linetype.upper()
+        if layer.upper() == "CENTER" or linetype.startswith("CENTER"):
+            axes.append(line)
+    out = []
+    if not axes:
+        return out
+    for owner in msp:
+        if not visible(owner):
+            continue
+        if owner.dxftype() == "DIMENSION":
+            texts = (e for e in owner.virtual_entities() if e.dxftype() in ("TEXT", "MTEXT"))
+        elif owner.dxftype() in ("TEXT", "MTEXT"):
+            texts = (owner,)
+        else:
+            continue
+        for text in texts:
+            if text.dxf.get("invisible", 0):
+                continue
+            # A dimension block's layer 0 inherits its already-checked owner.
+            if text.dxf.layer != "0" and not visible(text):
+                continue
+            box = text_rect(text)
+            if box is None:
+                continue
+            for line in axes:
+                if _segment_crosses_text(line.dxf.start, line.dxf.end, box):
+                    out.append(issue("TEXT_CENTERLINE_OVERLAP",
+                                     f"Centerline {line.dxf.handle} crosses text bounds: {text.plain_text()}",
+                                     severity="warning", entity=owner.dxf.handle, location=list(box),
+                                     basis="Text envelope intersects centerline geometry; verify enlarged preview",
+                                     suggestion="Move the intact annotation or leave a gap in the centerline at the text"))
     return out
 
 
