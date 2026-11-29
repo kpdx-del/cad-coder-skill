@@ -1,0 +1,513 @@
+{
+  "scope": "Read frozen DXF and parse literal MTEXT; no CAD generation or repairs",
+  "groups": {
+    "01": {
+      "case_sha256": "21f955b2ba6d1311a34363f1d5119eeb7d492c70183a8e72063d2e8a088e7047",
+      "frozen_artifacts_unchanged": {
+        "CASE-A1.pdf": true,
+        "CASE-A1.step": true,
+        "model-facts.json": true
+      },
+      "successful_source_unchanged": true,
+      "mtext_parser": [
+        {
+          "literal": "%%c<>{\\H0.714285714x;\\S0^-0.021;}",
+          "caret_decoded": "%%c<>{\\H0.714285714x;\\S0k0.021;}",
+          "actual_stack_tokens": [
+            [
+              "0k0.021",
+              "",
+              ""
+            ]
+          ],
+          "counterexample_with_space_only_in_memory": [
+            [
+              "0",
+              "-0.021",
+              "^"
+            ]
+          ]
+        },
+        {
+          "literal": "%%c<>{\\H0.714285714x;\\S+0.042^+0.026;}",
+          "caret_decoded": "%%c<>{\\H0.714285714x;\\S+0.042i0.026;}",
+          "actual_stack_tokens": [
+            [
+              "+0.042i0.026",
+              "",
+              ""
+            ]
+          ],
+          "counterexample_with_space_only_in_memory": [
+            [
+              "+0.042",
+              "+0.026",
+              "^"
+            ]
+          ]
+        },
+        {
+          "literal": "%%c<>{\\H0.714285714x;\\S0^-0.021;}",
+          "caret_decoded": "%%c<>{\\H0.714285714x;\\S0k0.021;}",
+          "actual_stack_tokens": [
+            [
+              "0k0.021",
+              "",
+              ""
+            ]
+          ],
+          "counterexample_with_space_only_in_memory": [
+            [
+              "0",
+              "-0.021",
+              "^"
+            ]
+          ]
+        }
+      ]
+    },
+    "02": {
+      "case_sha256": "21f955b2ba6d1311a34363f1d5119eeb7d492c70183a8e72063d2e8a088e7047",
+      "frozen_artifacts_unchanged": {
+        "audit.json": true,
+        "CASE-A1.dxf": true,
+        "CASE-A1.pdf": true,
+        "readback.json": true
+      },
+      "successful_source_unchanged": true,
+      "main_contour_closed": true,
+      "main_contour_points": [
+        [
+          145.0,
+          157.0
+        ],
+        [
+          147.0,
+          155.0
+        ],
+        [
+          185.0,
+          155.0
+        ],
+        [
+          185.0,
+          150.0
+        ],
+        [
+          235.0,
+          150.0
+        ],
+        [
+          235.0,
+          157.5
+        ],
+        [
+          270.0,
+          157.5
+        ],
+        [
+          270.0,
+          182.5
+        ],
+        [
+          235.0,
+          182.5
+        ],
+        [
+          235.0,
+          190.0
+        ],
+        [
+          185.0,
+          190.0
+        ],
+        [
+          185.0,
+          185.0
+        ],
+        [
+          147.0,
+          185.0
+        ],
+        [
+          145.0,
+          183.0
+        ]
+      ],
+      "left_shoulder_x185_segments": [
+        [
+          150.0,
+          155.0
+        ],
+        [
+          185.0,
+          190.0
+        ]
+      ],
+      "left_shoulder_missing_middle": [
+        155,
+        185
+      ],
+      "right_shoulder_x235_segments": [
+        [
+          150.0,
+          157.5
+        ],
+        [
+          182.5,
+          190.0
+        ]
+      ],
+      "right_shoulder_missing_middle": [
+        157.5,
+        182.5
+      ],
+      "end_face_x270_segments": [
+        [
+          157.5,
+          182.5
+        ]
+      ],
+      "dimension_arrow_geometry": [
+        {
+          "dimension": "B0",
+          "arrow_inserts": [
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                145.0,
+                136.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            },
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                185.0,
+                136.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            }
+          ],
+          "two_real_filled_arrows": true
+        },
+        {
+          "dimension": "C0",
+          "arrow_inserts": [
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                235.0,
+                136.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            },
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                270.0,
+                136.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            }
+          ],
+          "two_real_filled_arrows": true
+        },
+        {
+          "dimension": "CF",
+          "arrow_inserts": [
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                145.0,
+                76.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            },
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                270.0,
+                76.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            }
+          ],
+          "two_real_filled_arrows": true
+        },
+        {
+          "dimension": "DE",
+          "arrow_inserts": [
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                152.0,
+                207.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            },
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                176.0,
+                207.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            }
+          ],
+          "two_real_filled_arrows": true
+        },
+        {
+          "dimension": "ED",
+          "arrow_inserts": [
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                243.0,
+                207.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            },
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                263.0,
+                207.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            }
+          ],
+          "two_real_filled_arrows": true
+        },
+        {
+          "dimension": "FC",
+          "arrow_inserts": [
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                145.0,
+                121.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            },
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                152.0,
+                121.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            }
+          ],
+          "two_real_filled_arrows": true
+        },
+        {
+          "dimension": "10E",
+          "arrow_inserts": [
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                145.0,
+                91.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            },
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                243.0,
+                91.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            }
+          ],
+          "two_real_filled_arrows": true
+        },
+        {
+          "dimension": "11D",
+          "arrow_inserts": [
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                181.0,
+                166.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            },
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                181.0,
+                174.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            }
+          ],
+          "two_real_filled_arrows": true
+        },
+        {
+          "dimension": "12E",
+          "arrow_inserts": [
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                269.0,
+                167.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            },
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                269.0,
+                173.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            }
+          ],
+          "two_real_filled_arrows": true
+        },
+        {
+          "dimension": "13F",
+          "arrow_inserts": [
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                100.0,
+                155.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            },
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                100.0,
+                185.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            }
+          ],
+          "two_real_filled_arrows": true
+        },
+        {
+          "dimension": "14E",
+          "arrow_inserts": [
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                319.0,
+                150.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            },
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                319.0,
+                190.0,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            }
+          ],
+          "two_real_filled_arrows": true
+        },
+        {
+          "dimension": "15D",
+          "arrow_inserts": [
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                292.0,
+                157.5,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            },
+            {
+              "name": "_CLOSEDFILLED",
+              "insert": [
+                292.0,
+                182.5,
+                0.0
+              ],
+              "positive_triangle_areas": [
+                0.16439898372402537
+              ]
+            }
+          ],
+          "two_real_filled_arrows": true
+        }
+      ],
+      "all_12_dimensions_have_two_real_filled_arrows": true,
+      "dxf_structural_errors": 0
+    }
+  }
+}

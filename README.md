@@ -6,13 +6,13 @@
 
 [查看维护者使用的全局 AGENTS.md](docs/author-rules/AGENTS.md)，了解参数来源、出图前澄清、发布前审图和错误复盘的约定。
 
-本仓库是 [alexzeng2014/cad-coder-skill](https://github.com/alexzeng2014/cad-coder-skill) 的二次开发版本，由 **kpdx-del** 维护，保留上游作者署名与 [MIT许可证](LICENSE) 来源（含历史 generator 快照中的 MIT `cad_support` 副本）。本项目不代表上游作者或相关论文作者的官方版本。本地工作副本当前**不含 `.git` 目录**，因此不声称已保存或打包完整本地 Git 提交历史。
+本仓库是 [alexzeng2014/cad-coder-skill](https://github.com/alexzeng2014/cad-coder-skill) 的二次开发版本，由 **kpdx-del** 维护，保留上游作者署名与 [MIT许可证](LICENSE) 来源（含历史 generator 快照中的 MIT `cad_support` 副本）。本项目不代表上游作者或相关论文作者的官方版本。本仓库使用 Git 保存修订历史。
 
 基于 Python + ezdxf，提供“读取条件 → 询问缺项 → 选择标注 → 生成可编辑DXF → 检查改错 → PNG/PDF验证”工作流。支持课程模式与指定标准版本的通用工程模式。数字默认采用直体工程字体 ISOCP，中文默认采用仿宋；个别示例（如紧固件画法对照）显式改用 Times，不附带字体文件。
 
-![工程标注示例](docs/review-preview.png)
+![用户确认的CASE-A1融合修订02](examples/CASE-A1-feedback-revision-02/preview.png)
 
-**上图全部数值为自行编写的演示数据，不是用户课程作业答案或完整制造设计。** 图幅A3、1:1、装订式图框，标题栏采用教学分栏，个人信息留空。本轮交付见 [examples/review-20261127/](examples/review-20261127/)：可编辑[DXF](examples/review-20261127/engineering_annotations/engineering_annotations.dxf)、[PDF](examples/review-20261127/engineering_annotations/engineering_annotations.pdf)、[SVG](examples/review-20261127/engineering_annotations/engineering_annotations.svg)、[参数记录](examples/review-20261127/engineering_annotations/parameters.json)与[检查报告](examples/review-20261127/engineering_annotations/inspection.json)；紧固件画法对照见 [fastener_views/](examples/review-20261127/fastener_views/)。用[生成脚本](examples/engineering_annotations.py)或[紧固件示例](examples/fastener_views.py)重建。完整收口审阅见 [docs/closeout-review.md](docs/closeout-review.md)。
+**上图是合成测试数据，非制造图。** 这是用户于2026-11-29确认的融合修订02：A3、1:1、个人字段留空；右槽改用右端定位7，宽6外置并与邻线留出净距。下载[可编辑DXF](examples/CASE-A1-feedback-revision-02/drawing.dxf)、[PDF](examples/CASE-A1-feedback-revision-02/drawing.pdf)、[生成源码](examples/CASE-A1-feedback-revision-02/source.py)及[净距检查记录](examples/CASE-A1-feedback-revision-02/tail-clearance.json)。原始失败对照见[两套skill的同题试画](benchmarks/skill-A1-20261129/)，旧示例保留在历史目录，不替换成修订图冒充首轮结果。
 
 ## 新增与修复
 
@@ -69,17 +69,23 @@ python scripts/render_dxf.py part.dxf part.pdf --paper A3 --scale 1
 
 行为测试覆盖参数不足、来源追溯、未确认建议、真实字宽、内外箭头、反向端点、共享箭头、断线、长框格、教材表3-3的连接错误、尺寸链、极限区间、修订副本保护及PDF实际图幅。另执行示例，重新读取DXF并检查整图/局部。
 
-已实测历史记录（本轮未重跑，见 `.local/closeout-input/` 只读日志）：Codex 独立运行 154 项 `unittest` 全部通过、紧固件 41 项变异/几何保持独立验收通过、零件库 18 项黑盒/语义独立验收通过。本轮收口 Codex 另独立运行 skill `quick_validate` 通过，并独立渲染三份 PDF 目视核验（页幅分别 A3/A4/A3），源图哈希未变；新工程示例 10 尺寸 20 箭头端、整机 9 尺寸 18 箭头端检查通过。收口明细见 [docs/closeout-review.md](docs/closeout-review.md)。
+2026-11-29发布前完整运行 **170项 unittest，通过**；含原失败/修订图、尺寸短内长外、轴肩声明投影边、偏差转义解析、OCS坐标、隐藏文字以及宽6尾线净距回归。skill quick_validate已通过。当前融合示例保存重读12个原生尺寸、24个实心普通箭头，最后PDF整图及拥挤局部均已检查；这些检查不等于全面标准合规。
+
+历史154项测试、紧固件41项变异/几何保持及零件库18项黑盒/语义验收的范围见[原收口记录](docs/closeout-review.md)，不把旧记录冒充新版本的全部验证。
 
 自动检查覆盖有明确特征关联的部分语义、文字/线碰撞以及已声明的布局关系；**不能验证任意DXF的全部技术含义、所有特殊图线或所有标准条文**。外来文件无关联信息时报告需复核。公差框为可编辑线/文字，不是原生TOLERANCE；未在特定CAD软件中编辑验证，不声称该软件兼容性已验证。本项目输出DXF，不是原生DWG。
 
-尚未完成（如实保留，不自测代替用户认可）：六类候选索引的正式尺寸表未核验、不是六套自动生成器；不能杜绝任意漏箭头/图元重叠；FreeCAD二维Draft导入/保存重开已验证但 GUI 手工编辑及 SolidWorks 2023 原生草图/特征树未验证；工作副本未同步安装版、未发布。欢迎提供批评与可复现样例/数据集（含真实 DXF/位图与预期检查结果）。
+尚未完成：六类候选索引的正式尺寸表未核验、不是六套自动生成器；**仍不能杜绝漏箭头、漏投影边及标注重叠，需要更多测试和数据集**；FreeCAD二维Draft导入/保存重开已验证，但GUI手工编辑及SolidWorks2023原生草图/特征树未验收。GitHub更新不代表已同步本机安装的skill。欢迎大家批评指正，并提供可复现的DXF、位图及预期结果。
 
 课程教材只用于本地核对，仓库不附教材/课件原件。教材例图中的参数不能套入其他零件，旧标准版式与现行标准的适用性须区分。项目默认画法不等于唯一合法画法。
 
 ## 当前审阅入口
 
 - [三组 Codex 同题测试、用量与匿名 PDF](benchmarks/codex-A1/README.md)
+- [最新融合修订02：DXF、PDF、源码与右侧6净距修正](examples/CASE-A1-feedback-revision-02/)
+- [两套skill同题原始结果、失败表现与用户反馈](benchmarks/skill-A1-20261129/)
+- [重新检索的skill及具体可借鉴模块](references/skill-research-20261128.md)
+- [P0工程示例的基准、倒角修订](examples/p0-review/engineering_annotations/)
 - [CASE-A1 标注避让修订示例](examples/CASE-A1-layout-fix/)
-- [完整减速箱修订 06](replicas/revision-06/)（使用仓库根目录的 replicas；docs/replicas 为历史上传副本）
+- [完整减速箱修订08审阅资料](replicas/revision-08/)（已复核本轮指定局部，仍有其他待查项；docs/replicas为历史上传副本）
 - [工程标注与紧固件示例](examples/review-20261127/)

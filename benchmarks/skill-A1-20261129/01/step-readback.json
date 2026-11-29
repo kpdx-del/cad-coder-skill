@@ -1,0 +1,61 @@
+{
+  "scope": "Independent read of frozen STEP, no rebuild; does not establish PDF annotation correctness",
+  "solids": 1,
+  "bounds_min": [
+    0.0,
+    -20.0,
+    -20.0
+  ],
+  "bounds_max": [
+    125.0000001,
+    20.0,
+    20.0
+  ],
+  "cylinder_radii_mm": [
+    3.0,
+    4.0,
+    12.5,
+    15.0,
+    20.0
+  ],
+  "horizontal_slot_floor_bounds": [
+    {
+      "min": [
+        7.0,
+        -4.0,
+        11.0
+      ],
+      "max": [
+        31.0,
+        4.0,
+        11.0
+      ]
+    },
+    {
+      "min": [
+        98.0,
+        -3.0,
+        9.5
+      ],
+      "max": [
+        118.0,
+        3.0,
+        9.5
+      ]
+    }
+  ],
+  "conical_chamfer_bounds": [
+    {
+      "min": [
+        0.0,
+        -15.0,
+        -15.0
+      ],
+      "max": [
+        2.0000000000000004,
+        15.0,
+        15.0
+      ]
+    }
+  ]
+}

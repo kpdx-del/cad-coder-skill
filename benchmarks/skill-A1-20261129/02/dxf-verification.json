@@ -1,0 +1,57 @@
+{
+  "dimension_count": 12,
+  "values": [
+    40.0,
+    35.0,
+    125.0,
+    24.0,
+    20.0,
+    7.0,
+    98.0,
+    8.0,
+    6.0,
+    30.0,
+    40.0,
+    25.0
+  ],
+  "expected_values_match": true,
+  "tolerances": [
+    {
+      "nominal": 30.0,
+      "upper": 0.0,
+      "lower": -0.021
+    },
+    {
+      "nominal": 40.0,
+      "upper": 0.042,
+      "lower": 0.026
+    },
+    {
+      "nominal": 25.0,
+      "upper": 0.0,
+      "lower": -0.021
+    }
+  ],
+  "ordinary_arrow_ends_required": 24,
+  "arrow_findings": [],
+  "audit": [
+    {
+      "code": "CHAIN_REVIEW",
+      "severity": "review",
+      "entity": null,
+      "message": "Declare functional chains before certifying dimension completeness",
+      "location": null,
+      "basis": "Declared drawing inputs and geometry; see references/checking.md",
+      "suggestion": ""
+    },
+    {
+      "code": "SEMANTICS_REVIEW",
+      "severity": "review",
+      "entity": null,
+      "message": "No semantic annotations: external DXF requires feature review",
+      "location": null,
+      "basis": "Declared drawing inputs and geometry; see references/checking.md",
+      "suggestion": ""
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "01": {
+    "artifact_sha256": "fbd9b64d68e76765482d59cdbf91399c6368742c3eff8ed5ec43a10d7d05eec7",
+    "pages": 1,
+    "paper_mm": [
+      420.0,
+      297.0
+    ],
+    "A3_landscape": true,
+    "generation_seconds": 16.330341499997303,
+    "attempt": 1,
+    "pdf_text_extraction_chars": 0,
+    "pdf_semantic_measurements": "not established by rendering"
+  },
+  "02": {
+    "artifact_sha256": "ed02b6d6c2ece012b64fa0815347db944695a2ecd9ddc3caf9dbe48b2a289972",
+    "pages": 1,
+    "paper_mm": [
+      420.0,
+      297.0
+    ],
+    "A3_landscape": true,
+    "generation_seconds": 3.0295718999695964,
+    "attempt": 2,
+    "pdf_text_extraction_chars": 0,
+    "pdf_semantic_measurements": "not established by rendering",
+    "dxf": {
+      "dimension_count": 12,
+      "values": [
+        40.0,
+        35.0,
+        125.0,
+        24.0,
+        20.0,
+        7.0,
+        98.0,
+        8.0,
+        6.0,
+        30.0,
+        40.0,
+        25.0
+      ],
+      "expected_values_match": true,
+      "tolerances": [
+        {
+          "nominal": 30.0,
+          "upper": 0.0,
+          "lower": -0.021
+        },
+        {
+          "nominal": 40.0,
+          "upper": 0.042,
+          "lower": 0.026
+        },
+        {
+          "nominal": 25.0,
+          "upper": 0.0,
+          "lower": -0.021
+        }
+      ],
+      "ordinary_arrow_ends_required": 24,
+      "arrow_findings": [],
+      "audit": [
+        {
+          "code": "CHAIN_REVIEW",
+          "severity": "review",
+          "entity": null,
+          "message": "Declare functional chains before certifying dimension completeness",
+          "location": null,
+          "basis": "Declared drawing inputs and geometry; see references/checking.md",
+          "suggestion": ""
+        },
+        {
+          "code": "SEMANTICS_REVIEW",
+          "severity": "review",
+          "entity": null,
+          "message": "No semantic annotations: external DXF requires feature review",
+          "location": null,
+          "basis": "Declared drawing inputs and geometry; see references/checking.md",
+          "suggestion": ""
+        }
+      ]
+    }
+  }
+}

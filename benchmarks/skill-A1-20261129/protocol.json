@@ -1,0 +1,12 @@
+{
+  "case_sha256": "21f955b2ba6d1311a34363f1d5119eeb7d492c70183a8e72063d2e8a088e7047",
+  "common_case_bytes": 1893,
+  "mode": "end-to-end skill and native backend comparison, not text-only prompt ablation",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "fresh_context": true,
+  "max_generation_attempts": 3,
+  "freeze": "Freeze first PDF success without post-success source correction; report defects",
+  "no_upload": true,
+  "canonical_lf_sha256": "c3e510a191844317e60d57d89db4621f051dd7dae0133193fe9e2502d8ce972c"
+}
