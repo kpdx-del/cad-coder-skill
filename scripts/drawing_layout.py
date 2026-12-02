@@ -174,17 +174,20 @@ def audit_layout(msp):
                                  suggestion=f"Reposition group; other entity={rb.dxf.handle}"))
                 reported.add(pair)
 
-    # Frame interiors must be free of foreign leaders and dimension lines.
+    # Check the declared own leader too; symbols, cell dividers and text
+    # belong inside the frame and must not be treated as self-crossing leaders.
     for anchor,data in anchors:
         if data["role"] != "frame":
             continue
         rect=_rect(anchor)
         inner=(rect[0]+.15,rect[1]+.15,rect[2]-.15,rect[3]-.15)
+        leader_handle=annotation_data(anchor).get("leader")
         for line_root,line_group,a,b in segments:
-            if line_group==anchor.dxf.handle:
+            own_leader=line_root.dxf.handle==leader_handle
+            if line_group==anchor.dxf.handle and not own_leader:
                 continue
-            if _segment_hits_rect(a,b,inner):
-                out.append(issue("FRAME_LINE_COLLISION","Foreign line crosses geometric-tolerance frame",entity=anchor.dxf.handle,
+            if _segment_hits_rect(a,b,rect if own_leader else inner):
+                out.append(issue("FRAME_LINE_COLLISION","Line crosses geometric-tolerance frame",entity=anchor.dxf.handle,
                                  suggestion=f"Move group; line entity={line_root.dxf.handle}"))
                 break
 

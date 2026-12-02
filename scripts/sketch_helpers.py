@@ -740,6 +740,9 @@ def feature_control_frame(msp, insert, characteristic, value, datum=None,
     widths = [H, max(H, text_width(vstr, font, height) + height)]
     widths += [max(H, text_width(d, font, height) + height) for d in datums]
     total = sum(widths)
+    bounds = (x, y, x + total, y + H)
+    if target is not None:
+        _frame_leader_points(bounds, target, elbow, height)
     border = msp.add_lwpolyline([(x, y), (x + total, y), (x + total, y + H), (x, y + H)],
                        close=True, dxfattribs={"layer": "DIM"})
     cx = x
@@ -756,7 +759,6 @@ def feature_control_frame(msp, insert, characteristic, value, datum=None,
         t.set_placement((cell_x + w / 2, y + H / 2),
                         align=TextEntityAlignment.MIDDLE_CENTER)
         cell_x += w
-    bounds = (x, y, x + total, y + H)
     from drawing_checks import mark_annotation
     mark_annotation(border, "frame", characteristic=characteristic, value=vstr,
                     datums=datums, zone=zone, feature=feature, target=target, bounds=bounds)
@@ -798,14 +800,8 @@ def section_axes(msp, cut, cy, radius, label, *, height=3.5):
     return cx
 
 
-def frame_leader(msp, bounds, target, *, elbow=None, arrow=True, height=3.5):
-    """Connect ``target`` to the left-edge midpoint of an existing frame.
-
-    The final segment is always horizontal. Without an explicit elbow a
-    vertical-then-horizontal route is generated when needed. arrow=False
-    draws a plain extension connection (no arrowhead) for derived
-    axes/median planes attached to a size dimension line.
-    """
+def _frame_leader_points(bounds, target, elbow, height):
+    """Validate a candidate route before creating any drawing entities."""
     left, bottom, right, top = bounds
     mid_y = (bottom + top) / 2.0
     attach = (left, mid_y)
@@ -818,6 +814,20 @@ def frame_leader(msp, bounds, target, *, elbow=None, arrow=True, height=3.5):
         ex = target[0] if target[0] < left else left - 2 * height
         elbow = (ex, mid_y)
     pts = [target] + ([elbow] if elbow is not None else []) + [attach]
+    from drawing_layout import _segment_hits_rect
+    if any(_segment_hits_rect(a, b, bounds) for a, b in zip(pts, pts[1:])):
+        raise ValueError("Frame leader enters the frame interior. Move the frame "
+                         "or provide a safe elbow on its horizontal mid-line.")
+    return pts
+
+
+def frame_leader(msp, bounds, target, *, elbow=None, arrow=True, height=3.5):
+    """Connect ``target`` to the left-edge midpoint of an existing frame.
+
+    The final segment is horizontal. Unsafe routes are rejected before the
+    leader is created. arrow=False creates a plain extension connection.
+    """
+    pts = _frame_leader_points(bounds, target, elbow, height)
     if arrow:
         return msp.add_leader(vertices=pts,
                               override={"dimldrblk": "", "dimasz": height * 0.7},

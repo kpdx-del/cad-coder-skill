@@ -12,6 +12,7 @@ Based on [alexzeng2014/cad-coder-skill](https://github.com/alexzeng2014/cad-code
 1. 读取本次附件、现有脚本/DXF、参数及对话，确认草图、正式图或改错。已知信息不重复问。
 2. 先按[标准版本规则](references/standards.md)：明确指定版本则服从题设；未说明则查询并采用已实施且现行的最新版，核对注日期/不注日期引用。再按[输入规则](references/inputs.md)选择课程/通用工程模式，只询问影响交付的缺失参数，每轮1—3项。按[六类专项](references/parts.md)识别条件必需项。
 3. 所有技术值记录用户给定/查表/计算/已确认建议的来源。禁止按图片比例猜精确值，禁止自动补材料、配合、公差、粗糙度等。条件不足只能交显著标记的草图，不能伪装正式图。
+   复刻轴类时先按[复刻与课程报告检查](references/replica-lessons.md)建立轴端、台阶、键槽及断面对应关系，再做标注布局；不同版本或不同零件不能仅凭左右方向判定为镜像。
 4. 正式生成前调用 `drawing_checks.assert_ready(spec)`，确认独立尺寸、功能和基准。先按[条件规则](references/feature-decisions.md)区分组成/导出要素、指示方向、基准有无及倒角覆盖范围，再采用[通用标注规则](references/annotation-rules.md)和当前类别专项；不机械套所有几何公差。
 5. 生成并执行Python builder，保存DXF，重新读取并调用 `drawing_checks.audit_drawing(msp)`，再渲染整图与拥挤细节。放大复核 `TEXT_CENTERLINE_OVERLAP` 提示的文字范围与中心线；修复后重复受影响检查，报告未覆盖的人工复核项。
 
@@ -54,7 +55,7 @@ FreeCAD二维导入、批量渲染、缓存与SolidWorks环境探测时，按需
 
 ## 改错与交付
 
-见[检查与改错](references/checking.md)。脚本修生成逻辑；DXF修订副本；截图只诊断已知信息。给出位置、依据和修改记录。排版可修，改变技术数值/基准/配合/功能尺寸须有依据或确认。`repair_dxf.py`只自动修字体样式，不能把全部报告项称为已修。
+见[检查与改错](references/checking.md)。脚本修生成逻辑；DXF修订副本；截图只诊断已知信息。给出位置、依据和修改记录。排版可修，改变技术数值/基准/配合/功能尺寸须有依据或确认。`repair_dxf.py`只自动修字体样式，不能把全部报告项称为已修。课程报告仅在用户要求时编写，图文一致性和最终版审阅见[复刻与课程报告检查](references/replica-lessons.md)。
 
 渲染：`python scripts/render_dxf.py part.dxf part.png`；固定图幅 `part.pdf --paper A3 --scale 1`（A4亦支持，--scale 0.5表示1:2）。预览保留字体填充轮廓的绕向，解决Ø错误填充，不再用空心描边替代所有字体。字体缺失/字形不全/图幅溢出明确报错。
 
