@@ -10,9 +10,9 @@
 
 基于 Python + ezdxf，提供“读取条件 → 询问缺项 → 选择标注 → 生成可编辑DXF → 检查改错 → PNG/PDF验证”工作流。支持课程模式与指定标准版本的通用工程模式。数字默认采用直体工程字体 ISOCP，中文默认采用仿宋；个别示例（如紧固件画法对照）显式改用 Times，不附带字体文件。
 
-![用户确认的CASE-A1融合修订02](examples/CASE-A1-feedback-revision-02/preview.png)
+![输出轴零件图案例，已去除个人信息](docs/shaft-300-preview.png)
 
-**上图是合成测试数据，非制造图。** 这是用户于2026-11-29确认的融合修订02：A3、1:1、个人字段留空；右槽改用右端定位7，宽6外置并与邻线留出净距。下载[可编辑DXF](examples/CASE-A1-feedback-revision-02/drawing.dxf)、[PDF](examples/CASE-A1-feedback-revision-02/drawing.pdf)、[生成源码](examples/CASE-A1-feedback-revision-02/source.py)及[净距检查记录](examples/CASE-A1-feedback-revision-02/tail-clearance.json)。原始失败对照见[两套skill的同题试画](benchmarks/skill-A1-20261129/)，旧示例保留在历史目录，不替换成修订图冒充首轮结果。
+**上图是课程输出轴图的匿名展示案例，标注和设计仍需结合题目与标准复核，不能直接用于制造。** 此图展示阶梯轴、键槽、断面及公差标注；姓名、学号和日期已移除。原有合成测试及[可编辑DXF](examples/CASE-A1-feedback-revision-02/drawing.dxf)、[PDF](examples/CASE-A1-feedback-revision-02/drawing.pdf)和[生成源码](examples/CASE-A1-feedback-revision-02/source.py)仍保留。
 
 ## 新增与修复
 
