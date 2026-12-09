@@ -1,0 +1,39 @@
+{
+  "source": "replicas/revision-08/完整减速箱_修订08_审阅版.dxf",
+  "schematic_only": true,
+  "interfaces": {
+    "φ45k6": [
+      "output_shaft_journal",
+      "bearing15_cone_bore"
+    ],
+    "φ100H7": [
+      "housing_bearing_seat",
+      "bearing15_cup"
+    ],
+    "φ100H7/f9": [
+      "housing_bore",
+      "cap14_register"
+    ]
+  },
+  "drawing_issues": [
+    {
+      "code": "CHAIN_REVIEW",
+      "severity": "review",
+      "entity": null,
+      "message": "Declare functional chains before certifying dimension completeness",
+      "location": null,
+      "basis": "Declared drawing inputs and geometry; see references/checking.md",
+      "suggestion": ""
+    },
+    {
+      "code": "SEMANTICS_REVIEW",
+      "severity": "review",
+      "entity": null,
+      "message": "No semantic annotations: external DXF requires feature review",
+      "location": null,
+      "basis": "Declared drawing inputs and geometry; see references/checking.md",
+      "suggestion": ""
+    }
+  ],
+  "dxf_errors": 0
+}

@@ -20,6 +20,8 @@ Based on [alexzeng2014/cad-coder-skill](https://github.com/alexzeng2014/cad-code
 
 涉及螺栓、螺母或装配配合归属时，读取[紧固件画法](references/fasteners.md)：区分头部端视、螺纹端视、内外螺纹及轴向装配剖切；表示法标准与产品尺寸标准分别核对。
 
+用 `python scripts/part_library.py show bearing` 查 SKF 30206 的尺寸来源与样图。装配局部要核对套圈端面、滚子与滚道接触以及配合界面。仅知道座孔或轴颈尺寸时，保留未知型号。
+
 涉及螺栓、螺母、垫圈、单列圆锥滚子轴承、平键、隔套的二维画法、参数来源或审图规则时，先按[二维零件库](references/part-library.md)离线检索（`python scripts/part_library.py list/search/show/check`）：只报真正缺项/条件待确认，不填数值、不改输入；官方标准目录状态不等于尺寸表已核验，未核验尺寸不能标成正式尺寸库。
 
 ## 实现约定

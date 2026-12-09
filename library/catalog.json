@@ -6,7 +6,7 @@
   "disclaimer": "表示法/规则核实与产品尺寸数据核实分开记录。官方标准目录状态（catalog_status）只证明标准现行/废止/实施日期，不等于尺寸表已核验；所有产品尺寸表本轮未核验，不得据此生成正式尺寸。禁止编造标准条号、页码、规格值、材料、热处理、公差、粗糙度。",
   "verification_model": {
     "catalog_status": "官方标准目录状态核查（现行/废止/实施日期）",
-    "dimension_tables": "本轮全部未核验；目录为现行不等于正式尺寸库",
+    "dimension_tables": "标准尺寸表未逐项核验；已核实的单个厂商货号记录在 reference_examples 中。",
     "representation_verified": "表示法/画法规则核实程度，与产品数据核实分开"
   },
   "condition_inputs": {
@@ -158,6 +158,18 @@
     },
     {
       "id": "bearing",
+      "reference_examples": [
+        {
+          "id": "skf-30206",
+          "title_zh": "SKF 30206 单列圆锥滚子轴承",
+          "source_label": "SKF 30206 产品尺寸表",
+          "source_url": "https://www.skf.com/group/products/rolling-bearings/roller-bearings/tapered-roller-bearings/single-row-tapered-roller-bearings/productid-30206",
+          "source_location": "SKF 产品表 Dimensions 栏，字母 d、D、T、B、C；离线查阅入口与剖面方向核对见 examples/bearing-profiles/sources.md。",
+          "dimensions_mm": {"d": 30, "D": 62, "T": 17.25, "B": 16, "C": 14},
+          "verification": "五项外形尺寸按货号核对；内部滚道和滚子用于说明接触关系。",
+          "editable_dxf": "examples/bearing-profiles/skf-30206.dxf"
+        }
+      ],
       "name_zh": "单列圆锥滚子轴承",
       "name_en": "tapered roller bearing",
       "aliases": ["圆锥滚子轴承", "tapered roller bearing", "滚子轴承", "bearing"],
@@ -189,11 +201,11 @@
         {"repository": "FreeCAD/FreeCAD-library", "url": "https://github.com/FreeCAD/FreeCAD-library", "role": "机械零件候选（轴承等）", "modules": ["Mechanical Parts/"], "license": "资产 CC-BY-3.0（需署名）；代码 LGPL-2.1-or-later", "maintenance": {"checked_on": "2026-11-27", "pushed_at": "2026-11-21", "archived": false}, "dependencies": "库巨大，只按需取文件", "adaptation_cost": "仅按需取文件", "status": "candidate"}
       ],
       "implementation": {
-        "helper": "无轴承生成器；GB/T 4459.7 规定画法待核验后按简化/规定画法实现。",
-        "helper_status": "pending",
-        "data_status": "unverified",
+        "helper": "examples/bearing_profiles.py 生成所列 SKF 30206 教学剖面；examples/textbook_bearing_detail.py 单独生成未指定型号的装配局部。",
+        "helper_status": "example_only",
+        "data_status": "single_product_geometry_only",
         "formal_available": false,
-        "formal_reason": "产品尺寸（型号/内外径/宽度）未知且不新增型号；表示法具体条款/样例待核验。"
+        "formal_reason": "厂商单个型号的外形尺寸已核对；内部制造参数、其他型号及表示法具体条款仍需核实。"
       }
     },
     {

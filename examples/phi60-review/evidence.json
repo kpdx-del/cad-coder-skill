@@ -1,0 +1,80 @@
+[
+  {
+    "version": "before",
+    "source": "05_布局避让及延长线修订.dxf",
+    "sha256": "0dc70cc03bdbee4c138fa77993e875f5c24a6650f2ef86cbc6d85a2225b26ffb",
+    "handle": "9B",
+    "required_arrows": [
+      1,
+      2
+    ],
+    "report": [
+      {
+        "code": "ANNOTATION_GEOMETRY",
+        "severity": "error",
+        "entity": "9B",
+        "message": "dimension 9B: required arrow at end 1: disabled by style or blank block",
+        "location": null,
+        "basis": "Declared drawing inputs and geometry; see references/checking.md",
+        "suggestion": ""
+      },
+      {
+        "code": "ANNOTATION_GEOMETRY",
+        "severity": "error",
+        "entity": "9B",
+        "message": "dimension 9B: required arrow at end 2: disabled by style or blank block",
+        "location": null,
+        "basis": "Declared drawing inputs and geometry; see references/checking.md",
+        "suggestion": ""
+      },
+      {
+        "code": "CHAIN_REVIEW",
+        "severity": "review",
+        "entity": null,
+        "message": "Declare functional chains before certifying dimension completeness",
+        "location": null,
+        "basis": "Declared drawing inputs and geometry; see references/checking.md",
+        "suggestion": ""
+      },
+      {
+        "code": "SEMANTICS_REVIEW",
+        "severity": "review",
+        "entity": null,
+        "message": "No semantic annotations: external DXF requires feature review",
+        "location": null,
+        "basis": "Declared drawing inputs and geometry; see references/checking.md",
+        "suggestion": ""
+      }
+    ]
+  },
+  {
+    "version": "after",
+    "source": "09_尺寸界线伸出修订.dxf",
+    "sha256": "20857c5bb32007c7e19a504c846dc39bab3e088a52f5a14a7bb24267e3af59c3",
+    "handle": "9B",
+    "required_arrows": [
+      1,
+      2
+    ],
+    "report": [
+      {
+        "code": "CHAIN_REVIEW",
+        "severity": "review",
+        "entity": null,
+        "message": "Declare functional chains before certifying dimension completeness",
+        "location": null,
+        "basis": "Declared drawing inputs and geometry; see references/checking.md",
+        "suggestion": ""
+      },
+      {
+        "code": "SEMANTICS_REVIEW",
+        "severity": "review",
+        "entity": null,
+        "message": "No semantic annotations: external DXF requires feature review",
+        "location": null,
+        "basis": "Declared drawing inputs and geometry; see references/checking.md",
+        "suggestion": ""
+      }
+    ]
+  }
+]

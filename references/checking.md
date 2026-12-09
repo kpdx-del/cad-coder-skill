@@ -99,3 +99,16 @@ chains = {"shaft_axis": [
 ```
 
 节点是同一方向尺寸位置；value=end−start的有符号距离。参考尺寸用reference=True，不作独立制造约束，但仍校核矛盾。check_dimension_chain只报告，不自动挑选删哪个功能环。derive_difference用最坏情况区间计算，不能省掉输入偏差来源。
+
+### 命令行独立箭头要求
+
+正式入口可用独立JSON声明，无需同时提交制造参数：
+
+```powershell
+python scripts/drawing_checks.py examples/phi60-review/before.dxf --required-arrows examples/phi60-review/required-arrows.json --report before-report.json
+python scripts/drawing_checks.py examples/phi60-review/after.dxf --required-arrows examples/phi60-review/required-arrows.json --report after-report.json
+```
+
+示例JSON为 `{"9B": [1, 2]}`；键是大写十六进制尺寸handle，值是非空、不重复的端号1/2数组。格式错误明确报告并退出2；历史05坏例退出1，历史09修版退出0。声明的尺寸缺失或类型不支持也报错。未传此选项保持原有行为，不能据此声称已验证普通双箭头要求。
+
+真实历史局部、来源哈希、重读报告和前后PNG见 [phi60-review](../examples/phi60-review/README.md)。[合法基准替代可视例](../examples/phi60-review/legal-replacement.png)为独立合成示意：竖直φ60孔尺寸上端（端2）由贴水平尺寸界线的实心基准三角形替代，下端（端1）保留普通箭头，不能要求两个普通箭头。该例测试另核验三角形顶点与端点对应，移走/删除替代物会失败；普通CLI不自动验证替代物语义，省略某端仅表示该端未要求普通箭头。

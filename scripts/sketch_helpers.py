@@ -658,6 +658,11 @@ def audit_annotations(msp, *, required_arrows=None):
     numbers; these requirements cannot be waived by generated blank_ends.
     """
     problems = []
+    if required_arrows is not None:
+        dimensions = {dim.dxf.handle for dim in msp.query("DIMENSION") if dim.dimtype in (0, 1)}
+        for handle in required_arrows:
+            if handle not in dimensions:
+                problems.append("dimension %s: required-arrow dimension missing or unsupported" % handle)
     for dim in msp.query("DIMENSION"):
         if dim.dimtype in (0, 1):
             problems.extend(_audit_dimension(dim))

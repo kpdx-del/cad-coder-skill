@@ -537,11 +537,11 @@ def _audit_hex_face(face, data, expected_xs=None, y_span=None):
     return out
 
 
-def audit_drawing(msp, *, chains=None):
+def audit_drawing(msp, *, chains=None, required_arrows=None):
     """Read-only structured audit. Unknown semantic associations require review."""
     from sketch_helpers import audit_annotations
     out=[]
-    for message in audit_annotations(msp):
+    for message in audit_annotations(msp, required_arrows=required_arrows):
         match=re.search(r"(?:dimension|leader) ([0-9A-F]+)",message)
         out.append(issue("ANNOTATION_GEOMETRY", message,entity=match[1] if match else None))
     datums = {annotation_data(e).get("label") for e in msp if annotation_data(e).get("kind") == "datum"}
@@ -716,12 +716,28 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dxf")
     parser.add_argument("--spec", help="JSON preflight parameters and declared chains")
+    parser.add_argument("--required-arrows", help="Independent JSON object mapping dimension handles to required ends [1, 2]")
     parser.add_argument("--report", required=True)
     args = parser.parse_args()
+    required_arrows = None
+    if args.required_arrows:
+        try:
+            required_arrows = json.loads(Path(args.required_arrows).read_text(encoding="utf-8-sig"))
+            if not isinstance(required_arrows, dict) or any(
+                not isinstance(handle, str) or not re.fullmatch(r"[0-9A-F]+", handle) or
+                not isinstance(ends, list) or not ends or
+                any(type(end) is not int or end not in (1, 2) for end in ends) or
+                len(set(ends)) != len(ends)
+                for handle, ends in required_arrows.items()
+            ):
+                raise ValueError('expected {"HEX_HANDLE": [1, 2]} with unique ends 1 or 2')
+        except (OSError, ValueError) as exc:
+            parser.error("invalid --required-arrows: " + str(exc))
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8")) if args.spec else None
     doc = ezdxf.readfile(args.dxf)
     findings = validate_inputs(spec) if spec else []
-    findings += audit_drawing(doc.modelspace(), chains=spec.get("chains") if spec else None)
+    findings += audit_drawing(doc.modelspace(), chains=spec.get("chains") if spec else None,
+                              required_arrows=required_arrows)
     Path(args.report).write_text(json.dumps(dict(issues=findings, automatic_coverage="See references/checking.md"),
                                            ensure_ascii=False, indent=2), encoding="utf-8")
     return int(any(i["severity"] == "error" for i in findings))

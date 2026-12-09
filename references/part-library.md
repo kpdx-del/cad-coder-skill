@@ -48,11 +48,15 @@ python scripts/part_library.py check ID --parameters p.json # 只列真正缺项
 | bolt | 螺栓 | GB/T 4459.1-1995（表示法）、GB/T 5782-2025（产品） | 未核验 | 否 |
 | nut | 螺母 | GB/T 4459.1-1995（表示法）、GB/T 6170-2015（产品） | 未核验 | 否 |
 | washer | 垫圈 | GB/T 97.1-2002（产品） | 未核验 | 否 |
-| bearing | 单列圆锥滚子轴承 | GB/T 4459.7-2017（表示法，具体条款待核验） | 未核验 | 否 |
+| bearing | 单列圆锥滚子轴承 | GB/T 4459.7-2017（表示法，具体条款待核验） | SKF 30206 的五项外形尺寸已核对 | 否 |
 | key | 平键 | GB/T 1096-2003（产品） | 未核验 | 否 |
 | spacer | 隔套 | 本任务未指定专用产品标准（按用户尺寸） | 无指定标准 | 否 |
 
 `catalog_status`（官方目录为现行）不等于尺寸表已核验；本轮所有产品尺寸表未核验，目录为现行也不能标成正式尺寸库。表示法核实与产品数据核实分开记录。
+
+## 可实际重绘的厂商样例
+
+- **单列圆锥滚子轴承**采用 SKF 30206。内径 30、外径 62、总宽 17.25、内圈宽 16、外圈宽 14 mm。运行 `python examples/bearing_profiles.py` 生成独立型号剖面。另运行 `python examples/textbook_bearing_detail.py` 生成教材下支承局部，图中两个同为公称 100 mm 的标注各有自己的界线落点。教材局部保留原图未给型号的条件。[尺寸表、示意边界与核验](../examples/bearing-profiles/sources.md) · [独立型号 DXF](../examples/bearing-profiles/skf-30206.dxf) · [教材局部 DXF](../examples/bearing-profiles/textbook-bearing-detail.dxf)
 
 ## 类别要点
 

@@ -14,6 +14,8 @@
 
 **上图是课程输出轴图的匿名展示案例，标注和设计仍需结合题目与标准复核，不能直接用于制造。** 此图展示阶梯轴、键槽、断面及公差标注；姓名、学号和日期已移除。原有合成测试及[可编辑DXF](examples/CASE-A1-feedback-revision-02/drawing.dxf)、[PDF](examples/CASE-A1-feedback-revision-02/drawing.pdf)和[生成源码](examples/CASE-A1-feedback-revision-02/source.py)仍保留。
 
+在 [φ60 箭头对照](examples/phi60-review/README.md) 中可比较漏画两端箭头、修正和基准替代三种情况。[轴承教学样图](examples/bearing-profiles/sources.md)分别提供 SKF 30206 剖面和减速箱输出轴下支承局部的可编辑 DXF 与预览。
+
 ## 新增与修复
 
 - 绘图前先读取已知信息，仅询问影响当前交付的缺项；区分必需、条件必需、可选和待确认设计建议。来源不足不能编造参数补成正式图，允许明确标记的已知内容草图。
