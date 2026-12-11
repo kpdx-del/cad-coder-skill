@@ -16,9 +16,9 @@ from sketch_helpers import (new_doc, dim_linear, chamfer_note, roughness_symbol,
                            datum_symbol, feature_control_frame, cutting_marks, section_axes)
 from typography import add_text, text_rect
 from sheet import draw_sheet
-from drawing_checks import assert_ready, audit_drawing
+from drawing_checks import assert_ready, audit_drawing, mark_course_view, audit_course_delivery
 from drawing_layout import choose_position, group_bounds
-from render_dxf import render
+from render_dxf import render_many
 
 CHAINS = {"shaft_axis": [
     {"start":"left", "end":"shoulder1", "value":40, "function":"locating"},
@@ -33,6 +33,8 @@ def parameters():
             "demonstration_controls":"diameter 30 and 25: upper 0 lower -0.021; 40: +0.042/+0.026; keywidth upper 0 lower -0.016; residual upper 0 lower -0.2; roundness 0.01; symmetry 0.020; roughness Ra1.6/Ra3.2"}
     return {"mode":"course", "part_type":"shaft", "units":"mm",
             "references":["Textbook Ch.3 Figs.3-9/3-10/3-13, Table3-3; Ch.5 Fig.5-10: notation only; all numbers synthetic"],
+            "course_layout":{"paper":"A3", "orientation":"landscape", "views":["front","section-C","section-D"],
+                             "source":"Repository teaching example layout"},
             "parameters":{name:{"value":value,"source":{"kind":"reference", "document":"examples/engineering_annotations.py", "edition":"engineering-demo-v3", "locator":"parameters/build/section: repository-authored synthetic values"}}
                           for name,value in data.items()}, "chains":CHAINS}
 
@@ -52,7 +54,7 @@ def section(m, cut, cy, radius, width, depth, label):
     side = math.sqrt(radius**2-half**2)
     bottom = radius-depth
     a = math.degrees(math.atan2(side,half))
-    m.add_arc((cx,cy),radius,180-a,a)
+    mark_course_view(m.add_arc((cx,cy),radius,180-a,a), "section-" + label)
     points=[(cx-half,cy+side),(cx-half,cy+bottom),(cx+half,cy+bottom),(cx+half,cy+side)]
     m.add_lwpolyline(points)
     hatch=m.add_hatch(dxfattribs={"layer":"HATCH"})
@@ -74,11 +76,13 @@ def section(m, cut, cy, radius, width, depth, label):
 
 
 def build():
-    assert_ready(parameters())
+    spec = parameters()
+    assert_ready(spec)
+    layout = spec["course_layout"]
     # Explicit project convention: dimension extension lines touch contours.
     doc = new_doc(extension_gap=0)
     m=doc.modelspace()
-    draw_sheet(m,title="标注演示轴（非制造设计）",code="CAD-CODER DEMO",material="",scale="1:1")
+    draw_sheet(m,paper=layout["paper"],orientation=layout["orientation"],title="标注演示轴（非制造设计）",code="CAD-CODER DEMO",material="",scale="1:1")
     add_text(m,"工程图标注示例",(35,278),height=5)
     add_text(m,"全部数值为演示数据；不作为作业答案或制造依据",(35,267))
     ox,oy=125,210
@@ -88,6 +92,7 @@ def build():
              (125,12.5),(125,-12.5),(90,-12.5),(90,-20),(40,-20),(40,-15),(2,-15)]
     shaft_profile=[(ox+x,oy+y) for x,y in outline]
     shaft_outline=m.add_lwpolyline(shaft_profile,close=True)
+    mark_course_view(shaft_outline, "front")
     # Intersection circle between the chamfer cone and the full cylinder.
     # Its side projection spans the post-chamfer diameter.
     m.add_line((ox+2,oy-15),(ox+2,oy+15))
@@ -146,13 +151,16 @@ def main():
     if doc.audit().has_errors:
         raise AssertionError("DXF structural audit failed")
     report=audit_drawing(doc.modelspace(),chains=CHAINS)
+    layout = parameters()["course_layout"]
+    pdf = path.with_suffix(".pdf")
+    render_many(path, [path.with_suffix(".png"), pdf], paper=layout["paper"],
+                orientation=layout["orientation"], scale=1, margin=0, doc=doc)
+    report.extend(audit_course_delivery(doc.modelspace(), layout, pdf=pdf))
     (out/"inspection.json").write_text(json.dumps({"issues":report,"limitations":["Synthetic annotation demo; not a fully toleranced manufacturing design","Visual review still required for contour/leader collisions"]},ensure_ascii=False,indent=2),encoding="utf-8")
     (out/"parameters.json").write_text(json.dumps(parameters(),ensure_ascii=False,indent=2),encoding="utf-8")
     errors=[i for i in report if i["severity"]=="error"]
     if errors:
         raise AssertionError(json.dumps(errors,ensure_ascii=False,indent=2))
-    for ext in ("png","pdf"):
-        render(path,out/(path.stem+"."+ext),paper="A3",scale=1,margin=0)
 
 
 if __name__=="__main__":

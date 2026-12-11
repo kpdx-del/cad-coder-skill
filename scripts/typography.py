@@ -17,10 +17,14 @@ def resolve_font(name):
         raise FileNotFoundError(f"Required font not found: {name}")
     roots = [Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"]
     roots += [Path(p) for p in os.environ.get("CAD_FONT_DIRS", "").split(os.pathsep) if p]
+    for root in roots:
+        if root.is_dir():
+            for candidate in root.iterdir():
+                if candidate.name.casefold() == path.name.casefold() and candidate.is_file():
+                    return candidate.resolve()
     from matplotlib.font_manager import findSystemFonts
     import matplotlib
-    candidates = [p for root in roots if root.is_dir() for p in root.iterdir()]
-    candidates += [Path(p) for p in findSystemFonts()]
+    candidates = [Path(p) for p in findSystemFonts()]
     candidates += list((Path(matplotlib.get_data_path()) / "fonts" / "ttf").glob("*"))
     for candidate in candidates:
         if candidate.name.casefold() == path.name.casefold():

@@ -33,8 +33,7 @@ from ezdxf.addons.drawing.config import (  # noqa: E402
     Configuration, BackgroundPolicy, ColorPolicy, TextPolicy,
 )
 
-# landscape sheets in millimetres
-PAPERS = {"A3": (420.0, 297.0), "A4": (297.0, 210.0)}
+from paper_sizes import PAPERS, paper_size
 
 
 class EngineeringBackend(MatplotlibBackend):
@@ -49,11 +48,16 @@ class EngineeringBackend(MatplotlibBackend):
             # ISOCP's TrueType contours are hairlines intended for plotter
             # strokes. Give them the annotation pen width at physical scale.
             pen = any(p.font and p.font.family.casefold() == "isocp" for e,p in self.entity_stack)
-            self.ax.add_patch(PathPatch(to_matplotlib_path(paths, detect_holes=False),
+            patch = PathPatch(to_matplotlib_path(paths, detect_holes=False),
                                         facecolor=properties.color,
                                         edgecolor=properties.color if pen else "none",
                                         linewidth=properties.lineweight*72/25.4 if pen else 0,
-                                        fill=True, zorder=self._get_z()))
+                                        fill=True, zorder=self._get_z())
+            if getattr(self, "fixed_paper", False):
+                # Sheet limits are fixed; add the glyph without recomputing its bounds.
+                self.ax.add_artist(patch)
+            else:
+                self.ax.add_patch(patch)
         else:
             super().draw_filled_paths(paths, properties)
 
@@ -83,7 +87,7 @@ def _make_context(doc, font_path):
     return _FontContext(doc)
 
 
-def render_many(dxf_path, out_paths, paper=None, scale=1.0, font=None, margin=10.0, dpi=200, doc=None):
+def render_many(dxf_path, out_paths, paper=None, scale=1.0, font=None, margin=10.0, dpi=200, doc=None, *, orientation="landscape"):
     """Render multiple formats from one parse, font context and figure."""
     out_paths = list(out_paths)
     if not out_paths:
@@ -102,6 +106,8 @@ def render_many(dxf_path, out_paths, paper=None, scale=1.0, font=None, margin=10
     ctx = _make_context(doc, font)
 
     if paper is None:
+        if orientation != "landscape":
+            raise ValueError("orientation requires a fixed paper")
         fig = plt.figure()
         ax = fig.add_axes([0, 0, 1, 1])
         ax.set_axis_off()
@@ -117,13 +123,11 @@ def render_many(dxf_path, out_paths, paper=None, scale=1.0, font=None, margin=10
         return out_paths
 
     # ---- fixed paper mode ----
-    if paper not in PAPERS:
-        raise ValueError("unsupported paper %r; choose from %s" % (paper, ", ".join(PAPERS)))
+    pw, ph = paper_size(paper, orientation)
     if scale <= 0:
         raise ValueError("scale must be positive")
     if doc.header.get("$INSUNITS", 0) != 4:
         raise ValueError("fixed paper output requires DXF units = millimetres ($INSUNITS=4)")
-    pw, ph = PAPERS[paper]
     if 2 * margin >= min(pw, ph):
         raise ValueError("margin too large for the sheet")
     win_w = (pw - 2 * margin) / scale      # model-space window, mm
@@ -146,6 +150,7 @@ def render_many(dxf_path, out_paths, paper=None, scale=1.0, font=None, margin=10
     ax.set_aspect("equal")
     # keep the exact paper figsize and limits: no autoscale, no figure resize
     backend = EngineeringBackend(ax, adjust_figure=False)
+    backend.fixed_paper = True
     Frontend(ctx, backend, config=cfg).draw_layout(msp, finalize=False)
     try:
         for out_path in out_paths:
@@ -155,8 +160,8 @@ def render_many(dxf_path, out_paths, paper=None, scale=1.0, font=None, margin=10
     return out_paths
 
 
-def render(dxf_path, out_path, paper=None, scale=1.0, font=None, margin=10.0):
-    render_many(dxf_path, [out_path], paper, scale, font, margin)
+def render(dxf_path, out_path, paper=None, scale=1.0, font=None, margin=10.0, *, orientation="landscape"):
+    render_many(dxf_path, [out_path], paper, scale, font, margin, orientation=orientation)
     print(out_path)
     return out_path
 
@@ -167,13 +172,14 @@ def main(argv=None):
     ap.add_argument("dxf")
     ap.add_argument("out", help="output .png or .pdf")
     ap.add_argument("--paper", choices=sorted(PAPERS), default=None)
+    ap.add_argument("--orientation", choices=("landscape", "portrait"), default="landscape")
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--font", default=None, help="TTF path overriding preview font")
     ap.add_argument("--margin", type=float, default=10.0, help="sheet margin in mm")
     args = ap.parse_args(argv)
     try:
         render(args.dxf, args.out, paper=args.paper, scale=args.scale,
-               font=args.font, margin=args.margin)
+               font=args.font, margin=args.margin, orientation=args.orientation)
     except ValueError as e:
         print("error:", e, file=sys.stderr)
         return 2

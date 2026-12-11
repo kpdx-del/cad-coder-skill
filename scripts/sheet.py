@@ -1,13 +1,16 @@
-"""A3/A4 landscape bound sheet; teaching title block (explicit profile)."""
+"""A3/A4 bound sheet; teaching title block (explicit profile)."""
+from paper_sizes import paper_size
 from typography import add_text
 from drawing_layout import register_group, new_entities
 
 
-def draw_sheet(msp, paper="A3", *, title="", code="", material="", scale="1:1"):
+def draw_sheet(msp, paper="A3", *, title="", code="", material="", scale="1:1", orientation="landscape"):
     # GB/T 14689-2008 bound A3/A4: a=25, c=5; GB/T 10609.1-2008
     # overall title block 180x56, teaching subdivision rather than every
     # revision/sign-off cell of the production example. See sources.md.
-    w, h = {"A3": (420, 297), "A4": (297, 210)}[paper]
+    if paper not in ("A3", "A4"):
+        raise ValueError("The teaching title-block template supports A3/A4")
+    w, h = paper_size(paper, orientation)
     outer=msp.add_lwpolyline([(0,0),(w,0),(w,h),(0,h)], close=True, dxfattribs={"layer":"THIN"})
     inner=msp.add_lwpolyline([(25,5),(w-5,5),(w-5,h-5),(25,h-5)], close=True)
     register_group(outer,[outer,inner],"sheet")

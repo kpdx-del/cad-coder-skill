@@ -23,6 +23,7 @@ def record(value):
 
 def spec():
     return {"mode":"course","part_type":"shaft","units":"mm","references":["Synthetic fixture"],
+            "course_layout":{"paper":"A4","views":["front"],"source":"Synthetic fixture"},
             "parameters":{"diameters":record([30]),"axial_dimensions":record([40])}}
 
 

@@ -12,6 +12,8 @@ from pathlib import Path
 from ezdxf.lldxf.const import LINEWEIGHT_BYBLOCK, LINEWEIGHT_BYLAYER, LINEWEIGHT_DEFAULT
 from ezdxf.math import Vec2
 
+from paper_sizes import PAPERS, paper_size
+
 APP = "CAD_CODER"
 PART_REQUIRED = {
     "shaft": ("diameters", "axial_dimensions"),
@@ -49,6 +51,99 @@ def annotation_data(entity):
     return json.loads("".join(t.value for t in entity.get_xdata(APP) if t.code == 1000))
 
 
+def _visible(msp, entity):
+    if entity.dxf.get("invisible", 0):
+        return False
+    name = entity.dxf.layer
+    if name in msp.doc.layers:
+        layer = msp.doc.layers.get(name)
+        return not layer.is_off() and not layer.is_frozen()
+    return True
+
+
+def _view_names(value):
+    return (isinstance(value, list) and bool(value)
+            and all(isinstance(name, str) and name.strip() == name and name for name in value)
+            and len(value) == len(set(value)))
+
+
+def _course_layout_issues(layout, formal):
+    if not isinstance(layout, dict):
+        layout = {}
+    severity = "error" if formal else "warning"
+    out = []
+    if not isinstance(layout.get("paper"), str) or layout["paper"] not in PAPERS:
+        out.append(issue("COURSE_PAPER", "Specify the assignment sheet size (A0–A4)",
+                         entity="paper", severity=severity))
+    if not _view_names(layout.get("views")):
+        out.append(issue("COURSE_VIEWS", "List the required views, naming each section separately",
+                         entity="views", severity=severity))
+    if not isinstance(layout.get("source"), str) or not layout["source"].strip():
+        out.append(issue("COURSE_LAYOUT_SOURCE", "Record the assignment or who chose the layout",
+                         entity="source", severity=severity))
+    if "orientation" in layout and layout["orientation"] not in ("landscape", "portrait"):
+        out.append(issue("COURSE_ORIENTATION", "Use landscape or portrait", entity="orientation"))
+    if "only_views" in layout and type(layout["only_views"]) is not bool:
+        out.append(issue("COURSE_ONLY_VIEWS", "only_views must be true or false", entity="only_views"))
+    return out
+
+
+VIEW_APP = "CAD_CODER_VIEW"
+
+
+def mark_course_view(outline, name):
+    """Mark a real outline entity in each generated view for DXF readback."""
+    if not _view_names([name]):
+        raise ValueError("Expected a nonempty view name")
+    if VIEW_APP not in outline.doc.appids:
+        outline.doc.appids.new(VIEW_APP)
+    outline.set_xdata(VIEW_APP, [(1000, name)])
+
+
+def audit_course_delivery(msp, layout, *, pdf=None):
+    """Compare view labels in the reopened DXF and physical PDF pages to the brief."""
+    invalid = _course_layout_issues(layout, formal=True)
+    if invalid:
+        return invalid
+    out = []
+    marked = [entity for entity in msp if entity.has_xdata(VIEW_APP)]
+    actual = {tag.value for entity in marked if _visible(msp, entity)
+              for tag in entity.get_xdata(VIEW_APP) if tag.code == 1000}
+    if not marked:
+        out.append(issue("COURSE_VIEWS_UNVERIFIED", "No labeled views; inspect the drawing manually",
+                         severity="review"))
+    else:
+        expected = set(layout["views"])
+        for name in sorted(expected - actual):
+            out.append(issue("COURSE_VIEW_MISSING", f"Required view missing: {name}", entity=name))
+        if layout.get("only_views"):
+            for name in sorted(actual - expected):
+                out.append(issue("COURSE_VIEW_EXTRA", f"Unrequested view: {name}", entity=name))
+    if pdf is None:
+        out.append(issue("COURSE_PAPER_UNVERIFIED", "Supply the exported PDF to measure its page size",
+                         severity="review"))
+        return out
+    from pypdf import PdfReader
+    reader = PdfReader(pdf)
+    if not reader.pages:
+        out.append(issue("COURSE_PAGE_EMPTY", "PDF has no pages"))
+    for index, page in enumerate(reader.pages, 1):
+        mm = float(page.user_unit) * 25.4 / 72
+        actual_size = (float(page.mediabox.width) * mm, float(page.mediabox.height) * mm)
+        if any(abs(float(a) - float(b)) * mm > 0.2 for a, b in zip(page.cropbox, page.mediabox)):
+            out.append(issue("COURSE_PAGE_CROPPED", f"Page {index}: displayed bounds differ from the full sheet",
+                             entity=str(index)))
+        if page.rotation % 180:
+            actual_size = actual_size[::-1]
+        expected_size = paper_size(layout["paper"], layout.get("orientation", "landscape"))
+        if "orientation" not in layout:
+            actual_size = sorted(actual_size, reverse=True)
+        if any(abs(a-b) > 0.2 for a,b in zip(actual_size, expected_size)):
+            out.append(issue("COURSE_PAGE_SIZE", f"Page {index}: {actual_size[0]:.2f} × {actual_size[1]:.2f} mm",
+                             entity=str(index), suggestion=f"Export on {layout['paper']} in the requested orientation"))
+    return out
+
+
 def validate_inputs(spec, *, formal=True):
     """Validate supplied values and traceability, without inventing defaults.
 
@@ -63,6 +158,8 @@ def validate_inputs(spec, *, formal=True):
         return [issue("PART_TYPE", "Select a supported part_type")]
     if spec.get("mode") not in ("course", "engineering"):
         out.append(issue("MODE", "Select course or engineering mode"))
+    if spec.get("mode") == "course":
+        out.extend(_course_layout_issues(spec.get("course_layout"), formal))
     if not spec.get("references"):
         out.append(issue("BASIS_MISSING", "Supply the course references or standard with edition"))
     parameters = spec.get("parameters", {})
@@ -595,8 +692,12 @@ def audit_drawing(msp, *, chains=None, required_arrows=None):
         if data.get("kind") == "chamfer" and data.get("edge") and len(vertices) >= 2:
             if not all(_on_line(p, data["edge"]) for p in vertices[:2]):
                 out.append(issue("CHAMFER_DIRECTION", "Arrow-bearing segment is off chamfer extension", entity=ld.dxf.handle))
-    out.extend(_text_collisions(msp))
-    out.extend(_centerline_text_collisions(msp))
+    from functools import cache
+    from typography import text_rect
+    # Geometry is read-only for the duration of this audit.
+    measure_text = cache(text_rect)
+    out.extend(_text_collisions(msp, measure_text))
+    out.extend(_centerline_text_collisions(msp, measure_text))
     from drawing_layout import audit_layout
     out.extend(audit_layout(msp))
     out.extend(audit_fasteners(msp))
@@ -636,20 +737,11 @@ def _segment_crosses_text(start, end, box):
     return enter < leave
 
 
-def _centerline_text_collisions(msp):
+def _centerline_text_collisions(msp, measure_text):
     """Flag centerline LINE geometry crossing text bounds, including dimensions."""
-    from typography import text_rect
-    def visible(entity):
-        if entity.dxf.get("invisible", 0):
-            return False
-        name = entity.dxf.layer
-        if name in msp.doc.layers:
-            layer = msp.doc.layers.get(name)
-            return not layer.is_off() and not layer.is_frozen()
-        return True
     axes = []
     for line in msp.query("LINE"):
-        if not visible(line):
+        if not _visible(msp, line):
             continue
         layer = line.dxf.layer
         linetype = line.dxf.linetype.upper()
@@ -661,7 +753,7 @@ def _centerline_text_collisions(msp):
     if not axes:
         return out
     for owner in msp:
-        if not visible(owner):
+        if not _visible(msp, owner):
             continue
         if owner.dxftype() == "DIMENSION":
             texts = (e for e in owner.virtual_entities() if e.dxftype() in ("TEXT", "MTEXT"))
@@ -673,9 +765,9 @@ def _centerline_text_collisions(msp):
             if text.dxf.get("invisible", 0):
                 continue
             # A dimension block's layer 0 inherits its already-checked owner.
-            if text.dxf.layer != "0" and not visible(text):
+            if text.dxf.layer != "0" and not _visible(msp, text):
                 continue
-            box = text_rect(text)
+            box = measure_text(text)
             if box is None:
                 continue
             for line in axes:
@@ -688,15 +780,14 @@ def _centerline_text_collisions(msp):
     return out
 
 
-def _text_collisions(msp):
+def _text_collisions(msp, measure_text):
     from ezdxf import disassemble
-    from typography import text_rect
     # Test text-vs-text with actual entity bounding boxes; hatch/centerline
     # intersections and intentional frame borders are not collisions.
     texts = []
     for entity in disassemble.recursive_decompose(msp):
         if entity.dxftype() in ("TEXT", "MTEXT"):
-            box = text_rect(entity)
+            box = measure_text(entity)
             if box:
                 texts.append((entity, box))
     out = []
@@ -717,6 +808,7 @@ def main():
     parser.add_argument("dxf")
     parser.add_argument("--spec", help="JSON preflight parameters and declared chains")
     parser.add_argument("--required-arrows", help="Independent JSON object mapping dimension handles to required ends [1, 2]")
+    parser.add_argument("--pdf", help="Exported course PDF for page-size readback")
     parser.add_argument("--report", required=True)
     args = parser.parse_args()
     required_arrows = None
@@ -736,6 +828,8 @@ def main():
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8")) if args.spec else None
     doc = ezdxf.readfile(args.dxf)
     findings = validate_inputs(spec) if spec else []
+    if spec and spec.get("mode") == "course" and not _course_layout_issues(spec.get("course_layout"), True):
+        findings += audit_course_delivery(doc.modelspace(), spec["course_layout"], pdf=args.pdf)
     findings += audit_drawing(doc.modelspace(), chains=spec.get("chains") if spec else None,
                               required_arrows=required_arrows)
     Path(args.report).write_text(json.dumps(dict(issues=findings, automatic_coverage="See references/checking.md"),
