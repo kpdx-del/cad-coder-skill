@@ -1,0 +1,138 @@
+{
+  "skf-30206": {
+    "DXF": {
+      "equal": true,
+      "raw_bytes_equal": false,
+      "normalized_sha256": [
+        "66433187d73811ff994d12824ca59cfd9122228055d7d2ac5f9e668bb65f7959",
+        "66433187d73811ff994d12824ca59cfd9122228055d7d2ac5f9e668bb65f7959"
+      ],
+      "changed_metadata": {
+        "WRITTEN_BY_EZDXF": [
+          "1.4.5 @ 2026-12-11T07:08:03.291074+00:00",
+          "1.4.5 @ 2026-12-11T07:08:01.245530+00:00"
+        ],
+        "$TDUPDATE": [
+          "2461386.6305902777",
+          "2461386.6305671297"
+        ],
+        "CREATED_BY_EZDXF": [
+          "1.4.5 @ 2026-12-11T07:08:02.939035+00:00",
+          "1.4.5 @ 2026-12-11T07:08:01.162548+00:00"
+        ],
+        "$VERSIONGUID": [
+          "{074A8FD3-235E-499E-B6C5-76AF4CF47657}",
+          "{5201695F-1609-4D8E-8E73-B9C480C24768}"
+        ],
+        "$TDCREATE": [
+          "2461386.6305787037",
+          "2461386.6305671297"
+        ],
+        "$FINGERPRINTGUID": [
+          "{2319EC00-E33F-46DE-B1CF-801884FA8094}",
+          "{CAFCA925-F7BD-4579-B023-7A70E95EA852}"
+        ]
+      }
+    },
+    "PNG": {
+      "equal": true,
+      "size": [
+        3307,
+        2338
+      ],
+      "different_pixels": 0
+    },
+    "PDF": {
+      "equal": true,
+      "file_bytes_equal": true,
+      "bytes_equal_except_creation_date": true,
+      "box_geometry_equal": true,
+      "pages": [
+        1,
+        1
+      ],
+      "raster_dpi": 200,
+      "page_pixels": [
+        {
+          "equal": true,
+          "size": [
+            3308,
+            2339
+          ],
+          "different_pixels": 0
+        }
+      ]
+    },
+    "audit_JSON": {
+      "equal": true
+    }
+  },
+  "textbook-bearing-detail": {
+    "DXF": {
+      "equal": true,
+      "raw_bytes_equal": false,
+      "normalized_sha256": [
+        "de321cc800ee6d4f96c2b18ef8fb5a4facd2c9f35802c7256ea9f6f5e3eee367",
+        "de321cc800ee6d4f96c2b18ef8fb5a4facd2c9f35802c7256ea9f6f5e3eee367"
+      ],
+      "changed_metadata": {
+        "WRITTEN_BY_EZDXF": [
+          "1.4.5 @ 2026-12-11T07:07:59.273123+00:00",
+          "1.4.5 @ 2026-12-11T07:07:57.164607+00:00"
+        ],
+        "$TDUPDATE": [
+          "2461386.6305439817",
+          "2461386.630520833"
+        ],
+        "CREATED_BY_EZDXF": [
+          "1.4.5 @ 2026-12-11T07:07:58.905380+00:00",
+          "1.4.5 @ 2026-12-11T07:07:57.015439+00:00"
+        ],
+        "$VERSIONGUID": [
+          "{451FD3EB-E9F7-4924-8551-815F81730C34}",
+          "{70F76F75-6F6A-47C1-9AFC-1D59B608B283}"
+        ],
+        "$TDCREATE": [
+          "2461386.630532407",
+          "2461386.630520833"
+        ],
+        "$FINGERPRINTGUID": [
+          "{AC2ABBF2-81AE-436E-AD4B-082D1350D9A5}",
+          "{6C4F5D9E-2931-46FE-B542-9DAA34370B2B}"
+        ]
+      }
+    },
+    "PNG": {
+      "equal": true,
+      "size": [
+        3307,
+        2338
+      ],
+      "different_pixels": 0
+    },
+    "PDF": {
+      "equal": true,
+      "file_bytes_equal": true,
+      "bytes_equal_except_creation_date": true,
+      "box_geometry_equal": true,
+      "pages": [
+        1,
+        1
+      ],
+      "raster_dpi": 200,
+      "page_pixels": [
+        {
+          "equal": true,
+          "size": [
+            3308,
+            2339
+          ],
+          "different_pixels": 0
+        }
+      ]
+    },
+    "audit_JSON": {
+      "equal": true
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "windows": "Windows-11-10.0.26300-SP0",
+  "cpu": null,
+  "packages": {
+    "ezdxf": "1.4.5",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "Pillow": "13.0.0",
+    "fonttools": "4.69.1",
+    "pypdf": "6.21.4"
+  },
+  "font_sha256": {
+    "isocp___.ttf": "155037cadaf220feb903286289ea064391b9c2a43ae85bd401a1ec6fa6797c22",
+    "simfang.ttf": "fb8fd25dd5ffb09951f54d2038b7a44405659dcf7db059f502a34d62e4d689ee"
+  },
+  "scripts_sha256": {
+    "bearing_profiles.py": "f242ad2bd909072b79ef7199776172357aede45b5527e60bfeace326885738b0",
+    "textbook_bearing_detail.py": "c98be49f48d7752571869f80503814a4c4f08ac0a10aa121bf732838ece49179"
+  },
+  "input_dxf": {
+    "replicas/revision-08/完整减速箱_修订08_审阅版.dxf": "04197915ae682d970751a23d60fd91ff4770ee6e4897f27779d8becd7b66d717"
+  }
+}

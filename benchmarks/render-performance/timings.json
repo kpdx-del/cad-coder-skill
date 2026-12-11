@@ -1,0 +1,194 @@
+[
+  {
+    "round": 1,
+    "version": "baseline",
+    "script": "bearing_profiles",
+    "seconds": 2.6135912999889115
+  },
+  {
+    "round": 1,
+    "version": "candidate",
+    "script": "bearing_profiles",
+    "seconds": 1.9841334000084316
+  },
+  {
+    "round": 1,
+    "version": "baseline",
+    "script": "textbook_bearing_detail",
+    "seconds": 2.555957500007935
+  },
+  {
+    "round": 1,
+    "version": "candidate",
+    "script": "textbook_bearing_detail",
+    "seconds": 2.073648999998113
+  },
+  {
+    "round": 2,
+    "version": "candidate",
+    "script": "textbook_bearing_detail",
+    "seconds": 2.099846400000388
+  },
+  {
+    "round": 2,
+    "version": "baseline",
+    "script": "textbook_bearing_detail",
+    "seconds": 2.426852999997209
+  },
+  {
+    "round": 2,
+    "version": "candidate",
+    "script": "bearing_profiles",
+    "seconds": 2.139939000000595
+  },
+  {
+    "round": 2,
+    "version": "baseline",
+    "script": "bearing_profiles",
+    "seconds": 2.3534712999971816
+  },
+  {
+    "round": 3,
+    "version": "baseline",
+    "script": "bearing_profiles",
+    "seconds": 2.312737100000959
+  },
+  {
+    "round": 3,
+    "version": "candidate",
+    "script": "bearing_profiles",
+    "seconds": 1.7653855000098702
+  },
+  {
+    "round": 3,
+    "version": "baseline",
+    "script": "textbook_bearing_detail",
+    "seconds": 2.470488299994031
+  },
+  {
+    "round": 3,
+    "version": "candidate",
+    "script": "textbook_bearing_detail",
+    "seconds": 1.9337673999980325
+  },
+  {
+    "round": 4,
+    "version": "candidate",
+    "script": "textbook_bearing_detail",
+    "seconds": 1.9701462000084575
+  },
+  {
+    "round": 4,
+    "version": "baseline",
+    "script": "textbook_bearing_detail",
+    "seconds": 2.5722147000051336
+  },
+  {
+    "round": 4,
+    "version": "candidate",
+    "script": "bearing_profiles",
+    "seconds": 1.7913930000067921
+  },
+  {
+    "round": 4,
+    "version": "baseline",
+    "script": "bearing_profiles",
+    "seconds": 2.2156996999983676
+  },
+  {
+    "round": 5,
+    "version": "baseline",
+    "script": "bearing_profiles",
+    "seconds": 2.3427902000112226
+  },
+  {
+    "round": 5,
+    "version": "candidate",
+    "script": "bearing_profiles",
+    "seconds": 1.9450249999936204
+  },
+  {
+    "round": 5,
+    "version": "baseline",
+    "script": "textbook_bearing_detail",
+    "seconds": 2.9052132000069832
+  },
+  {
+    "round": 5,
+    "version": "candidate",
+    "script": "textbook_bearing_detail",
+    "seconds": 2.002334200005862
+  },
+  {
+    "round": 6,
+    "version": "candidate",
+    "script": "textbook_bearing_detail",
+    "seconds": 1.8892379000026267
+  },
+  {
+    "round": 6,
+    "version": "baseline",
+    "script": "textbook_bearing_detail",
+    "seconds": 2.530834400007734
+  },
+  {
+    "round": 6,
+    "version": "candidate",
+    "script": "bearing_profiles",
+    "seconds": 2.0954130000027362
+  },
+  {
+    "round": 6,
+    "version": "baseline",
+    "script": "bearing_profiles",
+    "seconds": 2.318647799998871
+  },
+  {
+    "round": 7,
+    "version": "baseline",
+    "script": "bearing_profiles",
+    "seconds": 2.2806946999917272
+  },
+  {
+    "round": 7,
+    "version": "candidate",
+    "script": "bearing_profiles",
+    "seconds": 1.7086453000083566
+  },
+  {
+    "round": 7,
+    "version": "baseline",
+    "script": "textbook_bearing_detail",
+    "seconds": 2.4648288000025786
+  },
+  {
+    "round": 7,
+    "version": "candidate",
+    "script": "textbook_bearing_detail",
+    "seconds": 1.8802593000000343
+  },
+  {
+    "round": 8,
+    "version": "candidate",
+    "script": "textbook_bearing_detail",
+    "seconds": 1.8622811999957776
+  },
+  {
+    "round": 8,
+    "version": "baseline",
+    "script": "textbook_bearing_detail",
+    "seconds": 2.2868060000037076
+  },
+  {
+    "round": 8,
+    "version": "candidate",
+    "script": "bearing_profiles",
+    "seconds": 1.8002078999998048
+  },
+  {
+    "round": 8,
+    "version": "baseline",
+    "script": "bearing_profiles",
+    "seconds": 2.200328500010073
+  }
+]

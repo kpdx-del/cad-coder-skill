@@ -12,6 +12,18 @@
 - 可选：姓名、学号等留空；不存在的结构不询问，未要求的加工说明不增加。
 - 设计建议：与已给条件分开，说明来源，确认前不能成为正式制造要求。
 
+## 课程图幅与视图
+
+从任务书或老师指定的模板提取图幅和视图。如果只写了 A4，就只追问缺少的视图。老师允许学生自选时，可记录实际采用的纸张、视图及选择依据。方向、比例、投影法以及是否只交列出的视图以题设为准。指定 A4 放不下时，先调整排布；改变指定比例或图幅须先确认。
+
+在每个**实际画出**的视图取一个轮廓实体，调用 `mark_course_view(outline, "front")` 等登记。命名须与规格完全一致，两个断面分别登记，例如 `section-C` 和 `section-D`。以重开的 DXF 和最终 PDF 核验：
+
+```shell
+python scripts/drawing_checks.py drawing.dxf --spec spec.json --pdf drawing.pdf --report audit.json
+```
+
+PDF 页框独立测量，横纵方向已指定时也检查。DXF 检查可发现已登记视图的漏项及多项（仅在题目写明“只交”时检查多项）。外来 DXF 没有视图登记时输出人工复核项。检查不能从标签判断投影方向，图形未登记也有可能漏检。正式交付仍须在预览上逐一对应轮廓、对齐关系、剖切代号、标题栏和打印比例。内置教学图框支持 A3/A4；用 A0—A2 时另配对应图框。
+
 ## 脚本预检
 
 `drawing_checks.assert_ready(spec, formal=True)` 在正式生成前运行。下面为结构示意，参数必须来自本次请求；示例数据不得作为用户零件默认值。
@@ -20,6 +32,9 @@
 spec = {
     "mode": "course", "part_type": "shaft", "units": "mm",
     "references": ["用户指定教材：版本与定位信息"],
+    "course_layout": {"paper": "A4", "orientation": "landscape",
+                      "views": ["front", "right"], "only_views": True,
+                      "source": "本题任务书第 1 页，指定图幅及视图"},
     "parameters": {
         "diameters": {"value": [30, 40, 25],
                       "source": {"kind": "user", "statement": "本次请求明确给定的轴径"}},
