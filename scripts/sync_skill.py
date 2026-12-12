@@ -6,7 +6,8 @@ import stat
 import subprocess
 import sys
 
-REMOTE = "https://github.com/kpdx-del/cad-coder-skill.git"
+REMOTE = "https://github.com/kpdx-del/chimo-cad.git"
+LEGACY_REMOTE = "https://github.com/kpdx-del/cad-coder-skill.git"
 BRANCH = "main"
 
 
@@ -19,7 +20,7 @@ def git(folder, *args):
 
 
 def clean_head(target):
-    if git(target, "remote", "get-url", "origin") != REMOTE:
+    if git(target, "remote", "get-url", "origin") not in (REMOTE, LEGACY_REMOTE):
         raise ValueError("Unexpected origin, refusing to sync")
     if git(target, "branch", "--show-current") != BRANCH:
         raise ValueError("Local checkout is not on published main")
@@ -27,6 +28,11 @@ def clean_head(target):
     if changes:
         raise ValueError(f"Local changes found, refusing to sync:\n{changes}")
     return git(target, "rev-parse", "HEAD")
+
+
+def migrate_origin(target):
+    if git(target, "remote", "get-url", "origin") == LEGACY_REMOTE:
+        git(target, "remote", "set-url", "origin", REMOTE)
 
 
 def sync(target, *, update=False):
@@ -46,10 +52,13 @@ def sync(target, *, update=False):
     local = clean_head(target)
     print(f"Installed: {local}")
     if local == published:
+        if update:
+            migrate_origin(target)
         return 0
     if not update:
         return 1
-    git(target, "fetch", "--no-tags", "origin", ref)
+    # Never fetch via the former name, which could be reassigned.
+    git(target, "fetch", "--no-tags", REMOTE, f"{ref}:refs/remotes/origin/{BRANCH}")
     if git(target, "rev-parse", "FETCH_HEAD") != published:
         raise ValueError("Remote changed during check, rerun before updating")
     if git(target, "merge-base", local, published) != local:
@@ -59,6 +68,7 @@ def sync(target, *, update=False):
     git(target, "merge", "--ff-only", "--no-overwrite-ignore", published)
     if git(target, "rev-parse", "HEAD") != published:
         raise ValueError("Update did not reach the checked revision")
+    migrate_origin(target)
     print(f"Updated: {published}")
     return 0
 

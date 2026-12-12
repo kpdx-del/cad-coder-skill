@@ -1,4 +1,4 @@
-# CAD-Coder 完整计划与交接
+# 尺墨 · ChiMo 完整计划与交接
 
 ## 2026-12-12 跨环境验证与安装管理
 
@@ -116,7 +116,7 @@ P2—P6 已有部分代码，不能按计划文字认定已完成。每项结束
 
 | 候选与来源 | 可比较/借鉴点 | 状态与成本 |
 |---|---|---|
-| [CAD-Coder 上游](https://github.com/alexzeng2014/cad-coder-skill) 与 [当前项目](https://github.com/kpdx-del/cad-coder-skill) | 自然语言转Python/ezdxf，源文件与PNG检查闭环 | 本项目保留MIT来源，已有实际样例和问题记录；继续最小增强 |
+| [CAD-Coder 上游](https://github.com/alexzeng2014/cad-coder-skill) 与 [当前项目](https://github.com/kpdx-del/chimo-cad) | 自然语言转Python/ezdxf，源文件与PNG检查闭环 | 本项目保留MIT来源，已有实际样例和问题记录；继续最小增强 |
 | [AutoCAD-skills](https://github.com/beiming183-cloud/AutoCAD-skills) | 国标绘图约束、装配任务拆解与DRC流程 | 旧轮次没有有效出图比较，需用Codex新上下文重测；原生AutoCAD依赖与独立DXF路线分别记录 |
 | [mechanical-cad-skills](https://github.com/capwitf/mechanical-cad-skills) | 工程图、SolidWorks任务、参考图匹配和交付核验 | 尚无本地有效验收；先读具体SKILL/参考文件，核实许可证与依赖，再决定复用模块 |
 | [cad-drawings](https://github.com/numikel/cad-drawings) | DXF/DWG读取、测量、差异、编辑副本、出图 | 可评估审图/回归入口，DWG/AutoCAD依赖单独核验；未在本项目实测 |

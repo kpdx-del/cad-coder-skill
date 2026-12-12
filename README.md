@@ -1,6 +1,6 @@
-# CAD-Coder · 机械零件工程图加强版
+# 尺墨 · ChiMo
 
-**CAD-Coder 面向机械专业大一、大二学生，按课程作业要求直接代绘二维 CAD 工程图。** 把任务书或参考图发给 Codex，给出已知尺寸以及老师指定的图幅和视图。遇到缺少的关键尺寸，它会先问清楚，再生成可在 CAD 中编辑的 DXF，并附上 PDF 和 PNG 供你核对。
+**尺墨面向机械专业大一、大二学生，按课程作业要求直接代绘二维 CAD 工程图。** 把任务书或参考图发给 Codex，给出已知尺寸以及老师指定的图幅和视图。遇到缺少的关键尺寸，它会先问清楚，再生成可在 CAD 中编辑的 DXF，并附上 PDF 和 PNG 供你核对。
 
 ## 从教材照片到减速箱装配图
 
@@ -80,7 +80,7 @@ python examples/engineering_annotations.py out
 
 ### 检查与更新本机技能
 
-在仓库根目录使用 Git 和 Python 执行以下命令。工具只跟随 [GitHub main](https://github.com/kpdx-del/cad-coder-skill/tree/main)，不会复制开发目录里的未发布改动。
+在仓库根目录使用 Git 和 Python 执行以下命令。工具只跟随 [GitHub main](https://github.com/kpdx-del/chimo-cad/tree/main)，不会复制开发目录里的未发布改动。
 
 ```bash
 python scripts/sync_skill.py --check
@@ -89,7 +89,7 @@ python scripts/sync_skill.py --update
 
 默认只读检查，返回 0 表示一致，1 表示未安装或版本有差异，2 表示受阻。只有 `--update` 会安装或快进更新 `$CODEX_HOME/skills/cad-coder`（默认 `~/.codex/skills/cad-coder`）。有本机改动、未跟踪文件、独立提交、来源或分支不符时停止。旧的手工复制目录没有 Git 历史，请先对照、备份并移出 skills 目录，再首次安装。更新后核对依赖，在新会话中验证入口。
 
-将此仓库安装到Codex skills目录后，通过 `cad-coder` 绘图或改错。主入口是 [SKILL.md](SKILL.md)，按需读取：
+尺墨沿用 `cad-coder` 作为 Skill 调用名，已安装用户可以继续使用原命令。主入口是 [SKILL.md](SKILL.md)，按需读取：
 
 - [询问、参数与来源](references/inputs.md)
 - [通用标注规则](references/annotation-rules.md)
@@ -115,7 +115,7 @@ python scripts/render_dxf.py part.dxf part.pdf --paper A3 --scale 1
 
 ## 验证与边界
 
-[CI 工作流](.github/workflows/ci.yml) 在推送 main、提交 PR 或手动触发时，用 Ubuntu 24.04、Python 3.10 和 3.12 检查技能元数据并跑全部测试。3.12 额外生成合成阶梯轴，在 Actions 中保留 7 天的 DXF、PNG、PDF、参数和检查报告供人工复核。可在 [Actions](https://github.com/kpdx-del/cad-coder-skill/actions/workflows/ci.yml) 核对具体提交的结果。
+[CI 工作流](.github/workflows/ci.yml) 在推送 main、提交 PR 或手动触发时，用 Ubuntu 24.04、Python 3.10 和 3.12 检查技能元数据并跑全部测试。3.12 额外生成合成阶梯轴，在 Actions 中保留 7 天的 DXF、PNG、PDF、参数和检查报告供人工复核。可在 [Actions](https://github.com/kpdx-del/chimo-cad/actions/workflows/ci.yml) 核对具体提交的结果。
 
 [阶梯轴独立用例](tests/check_demo.py) 按样例题面核对 10 个原生尺寸、19 个普通箭头的位置和 1 处基准替代，并重现历史图漏画的两条轴肩投影边。其他零件仍需按题面补充预期要素。检查报告没有错误也可能漏掉未声明的结构。
 

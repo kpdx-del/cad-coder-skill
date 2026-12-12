@@ -3,7 +3,7 @@ name: cad-coder
 description: Generate and correct editable mechanical DXF drawings, export 2D FreeCAD documents, and inspect CAD backend capabilities. Use for dimensions, tolerances, datums, roughness, screenshot/DXF diagnosis and cached multi-format previews. Ask for missing technical parameters; never invent manufacturing data. SolidWorks parametric modeling is not yet verified; DXF is not native DWG.
 ---
 
-# CAD-Coder：机械零件工程图加强版
+# 尺墨 · ChiMo
 
 Based on [alexzeng2014/cad-coder-skill](https://github.com/alexzeng2014/cad-coder-skill), secondarily developed by kpdx-del. Preserve upstream MIT license and attribution. This derivative adds engineering annotations, parameter preflight and evidence-based correction; it is not a universal standards-compliance engine.
 

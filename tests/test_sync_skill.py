@@ -39,6 +39,28 @@ class SyncTests(unittest.TestCase):
         self.assertEqual((self.target / "SKILL.md").read_text(), "two")
         self.assertEqual(sync_skill.sync(self.target), 0)
 
+    def test_old_origin_migrates_only_after_safe_update(self):
+        sync_skill.sync(self.target, update=True)
+        legacy = (self.remote.parent / "old-name-not-available").as_uri()
+        sync_skill.git(self.target, "remote", "set-url", "origin", legacy)
+        self.write_commit(self.remote, "two")
+        with patch.object(sync_skill, "LEGACY_REMOTE", legacy):
+            self.assertEqual(sync_skill.sync(self.target), 1)
+            self.assertEqual(sync_skill.git(self.target, "remote", "get-url", "origin"), legacy)
+            self.assertEqual(sync_skill.sync(self.target, update=True), 0)
+            self.assertEqual(sync_skill.git(self.target, "remote", "get-url", "origin"), sync_skill.REMOTE)
+            self.assertEqual(sync_skill.git(self.target, "rev-parse", "origin/main"),
+                             sync_skill.git(self.target, "rev-parse", "HEAD"))
+            self.assertEqual((self.target / "SKILL.md").read_text(), "two")
+
+    def test_unrelated_origin_is_rejected(self):
+        sync_skill.sync(self.target, update=True)
+        other = (self.remote.parent / "unrelated").as_uri()
+        sync_skill.git(self.target, "remote", "set-url", "origin", other)
+        with self.assertRaisesRegex(ValueError, "Unexpected origin"):
+            sync_skill.sync(self.target, update=True)
+        self.assertEqual(sync_skill.git(self.target, "remote", "get-url", "origin"), other)
+
     def test_local_changes_and_local_commits_stop_update(self):
         sync_skill.sync(self.target, update=True)
         self.write_commit(self.remote, "two")
