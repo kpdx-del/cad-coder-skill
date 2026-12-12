@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import ezdxf
 from drawing_checks import audit_drawing
-from typography import check_glyphs, register_font, style_for
+from typography import drawing_fonts, check_glyphs, register_font, style_for
 
 
 def _technical_fingerprint(doc):
@@ -14,10 +14,11 @@ def _technical_fingerprint(doc):
              for e in doc.modelspace().query("DIMENSION")])
 
 
-def repair_dxf(source, output, *, font="isocp___.ttf", cjk_font="simfang.ttf"):
+def repair_dxf(source, output, *, font=None, cjk_font=None):
     source, output = Path(source), Path(output)
     if source.resolve() == output.resolve() or output.exists():
         raise ValueError("Repair requires a new, unused output path; original is preserved")
+    font, cjk_font = drawing_fonts(font, cjk_font)
     doc = ezdxf.readfile(source)
     before = _technical_fingerprint(doc)
     for style, name in (("CAD_TEXT", font), ("CAD_CJK", cjk_font)):

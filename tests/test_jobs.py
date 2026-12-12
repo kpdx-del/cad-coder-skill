@@ -14,7 +14,7 @@ class JobTests(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)
         self.source=self.root/'图纸.dxf'
         self.doc=ezdxf.new('R2010');self.doc.units=4
-        self.doc.styles.new('TEST',dxfattribs={'font':'times.ttf'})
+        self.doc.styles.new('TEST',dxfattribs={'font':'DejaVuSans.ttf'})
         self.doc.modelspace().add_line((0,0),(30,10))
         self.text=self.doc.modelspace().add_text('H7/f9',dxfattribs={'style':'TEST','height':3.5})
         self.doc.saveas(self.source)

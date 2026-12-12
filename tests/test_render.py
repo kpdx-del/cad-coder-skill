@@ -24,8 +24,8 @@ def _sample_dxf(path, w=100.0, h=50.0):
 
 class TestRender(unittest.TestCase):
     def test_diameter_glyph_has_open_bowl_not_half_filled(self):
-        from PIL import Image, ImageChops
-        from typography import add_text
+        from PIL import Image, ImageChops, ImageFont, ImageStat
+        from typography import add_text, resolve_font
         with tempfile.TemporaryDirectory() as td:
             d=new_doc()
             add_text(d.modelspace(),"Ø",(0,0),height=10)
@@ -35,9 +35,21 @@ class TestRender(unittest.TestCase):
                 gray=im.convert("L")
                 ink=ImageChops.invert(gray).point(lambda v:255 if v>80 else 0)
                 crop=ink.crop(ink.getbbox())
-                ratio=sum(v>0 for v in crop.getdata())/(crop.width*crop.height)
+                ratio=ImageStat.Stat(crop).mean[0]/255
                 self.assertGreater(ratio,.01)
-                self.assertLess(ratio,.30,"Ø bowl was filled by the contour-nesting heuristic")
+                font = d.styles.get("CAD_TEXT").dxf.font
+                if font.casefold() == "isocp___.ttf":
+                    # ISOCP is a hairline face with an extra plotter stroke.
+                    self.assertLess(ratio,.30,"Ø bowl was filled by the contour-nesting heuristic")
+                else:
+                    # A bold but correct Ø can exceed 30% ink. Compare its
+                    # actual shape to FreeType, independent of the DXF backend.
+                    mask = ImageFont.truetype(str(resolve_font(font)), 1024).getmask("Ø", mode="L")
+                    glyph = Image.frombytes("L", mask.size, bytes(mask))
+                    expected = glyph.crop(glyph.getbbox()).resize((512, 512))
+                    diff = ImageChops.difference(crop.resize(expected.size), expected)
+                    self.assertLess(ImageStat.Stat(diff).mean[0] / 255, 0.03,
+                                    "Ø disagrees with the font's reference glyph")
 
     def test_png_autofit(self):
         with tempfile.TemporaryDirectory() as td:

@@ -1,4 +1,5 @@
 """Original, explicitly dimensionless convention examples; not product geometry."""
+import os
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
@@ -10,7 +11,7 @@ from render_dxf import render_many
 
 
 def build():
-    d=new_doc(font='times.ttf');m=d.modelspace()
+    d=new_doc(font=os.environ.get('CAD_TEXT_FONT', 'times.ttf'));m=d.modelspace()
     m.add_lwpolyline([(5.5,5.5),(291.5,5.5),(291.5,204.5),(5.5,204.5)],close=True,dxfattribs={'layer':'THIN'})
     def t(text,x,y,h=3.5):return add_text(m,text,(x,y),h)
     def axes(x,y,r):

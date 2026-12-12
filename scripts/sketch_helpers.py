@@ -22,7 +22,7 @@ from ezdxf.enums import TextEntityAlignment
 from ezdxf.math import Vec2
 from ezdxf.render.dimension import DimensionRenderer
 from ezdxf.render.dim_linear import LinearDimension
-from typography import register_font, text_width, add_text, style_for
+from typography import drawing_fonts, register_font, text_width, add_text, style_for
 
 
 class _OutsideTextDimension(LinearDimension):
@@ -128,7 +128,7 @@ _EPS = 1e-6
 # ---------------------------------------------------------------- document
 
 
-def new_doc(text_height=3.5, font="isocp___.ttf", *, cjk_font="simfang.ttf", extension_gap=1.0):
+def new_doc(text_height=3.5, font=None, *, cjk_font=None, extension_gap=1.0):
     """R2010 document, millimetres, CAD_MM dimension style, GB-ish layers.
 
     Layers / lineweights follow the common GB/T 17450 two-width system:
@@ -141,6 +141,7 @@ def new_doc(text_height=3.5, font="isocp___.ttf", *, cjk_font="simfang.ttf", ext
     Fonts must be installed (or in CAD_FONT_DIRS); no fallback is used.
     CAD_TEXT is ISOCP by default; CAD_CJK is FangSong. No font is bundled.
     """
+    font, cjk_font = drawing_fonts(font, cjk_font)
     doc = ezdxf.new("R2010", setup=True)
     doc.dimension_renderer = _DrawingRenderer()
     doc.header["$INSUNITS"] = 4          # millimetres

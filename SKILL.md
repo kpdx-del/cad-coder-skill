@@ -15,7 +15,7 @@ Based on [alexzeng2014/cad-coder-skill](https://github.com/alexzeng2014/cad-code
 3. 所有技术值记录用户给定/查表/计算/已确认建议的来源。禁止按图片比例猜精确值，禁止自动补材料、配合、公差、粗糙度等。条件不足只能交显著标记的草图，不能伪装正式图。
    复刻轴类时先按[复刻与课程报告检查](references/replica-lessons.md)建立轴端、台阶、键槽及断面对应关系，再做标注布局；不同版本或不同零件不能仅凭左右方向判定为镜像。
 4. 正式生成前调用 `drawing_checks.assert_ready(spec)`，确认独立尺寸、功能和基准。先按[条件规则](references/feature-decisions.md)区分组成/导出要素、指示方向、基准有无及倒角覆盖范围，再采用[通用标注规则](references/annotation-rules.md)和当前类别专项；不机械套所有几何公差。
-5. 生成并执行Python builder，保存DXF，重新读取并调用 `drawing_checks.audit_drawing(msp)`，再渲染整图与拥挤细节。课程图在各视图轮廓登记视图名，重开 DXF 后用 `audit_course_delivery` 对照题面及最终 PDF。人工核对视向、投影关系和未登记的几何。放大复核 `TEXT_CENTERLINE_OVERLAP` 提示的文字范围与中心线；修复后重复受影响检查，报告未覆盖的人工复核项。
+5. 生成并执行Python builder，保存DXF，重新读取并调用 `drawing_checks.audit_drawing(msp)`，再渲染整图与拥挤细节。课程图在各视图轮廓登记视图名，重开 DXF 后用 `audit_course_delivery` 对照题面及最终 PDF。按题面独立列出关键尺寸、可见投影边和箭头例外，再对照重读的实体核对。人工检查视向、投影关系和未登记的几何。放大复核 `TEXT_CENTERLINE_OVERLAP` 提示的文字范围与中心线；修复后重复受影响检查，报告未覆盖的人工复核项。
 
 来源索引及适用边界见 [sources.md](references/sources.md)。教材和指定/现行标准有差异时按条款说明，不把旧教材或项目偏好冒充唯一国标。教材第三章辅助解释连接关系，示例数值不能套入用户零件。
 
@@ -30,7 +30,7 @@ Based on [alexzeng2014/cad-coder-skill](https://github.com/alexzeng2014/cad-code
 FreeCAD二维导入、批量渲染、缓存与SolidWorks环境探测时，按需读取[CAD后端](references/cad-backends.md)。原生文件、导入实体和参数化特征树分别报告；未实际验证的软件能力不能宣称已支持。多格式预览优先调用`render_many()`，保留`render()`兼容接口。
 
 - 毫米、R2010、模型1:1、dimlfac=1。图幅/打印比例与几何尺寸分开。图框标题栏按指定格式，放不下应调整布局或图幅，不静默缩小。个人字段缺失留空。
-- `new_doc()` 创建 CAD_TEXT=ISOCP、CAD_CJK=仿宋，普通字3.5 mm、偏差2.5 mm。字体须安装或通过 CAD_FONT_DIRS 定位；禁止静默替换，不附字体。独立文字用 `typography.add_text`，不要漏样式。
+- `new_doc()` 与 `repair_dxf()` 按显式参数、`CAD_TEXT_FONT` 和 `CAD_CJK_FONT` 环境变量、默认 ISOCP 和仿宋的顺序分别选字体。普通字 3.5 mm、偏差 2.5 mm。通过 `CAD_FONT_DIRS` 补充查找目录，缺字或缺字体时报告。正式交付前检查实际字体和渲染结果。独立文字用 `typography.add_text`，不要漏样式。
 - 轮廓0.50 mm；THIN、DIM、CENTER、HIDDEN、HATCH 0.25 mm。轴线点画、轮廓连续、键槽中心线伸出两端，剖面线裁剪到材料。
 - 尺寸使用原生DIMENSION；公差框格是可编辑线/文字，不冒称原生TOLERANCE。图元可编辑不等于所有CAD软件重排一致。
 - 箭头验收独立于生成样式：先明确各端的普通箭头或合法替代。要求普通箭头时，重读DXF调用`audit_annotations(msp,required_arrows={尺寸handle:(1,2)})`；禁止因脚本写了NONE就修改验收预期。见[防漏检查](references/checking.md)。

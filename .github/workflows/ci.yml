@@ -1,0 +1,69 @@
+name: CAD checks
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    env:
+      CAD_TEXT_FONT: DejaVuSans.ttf
+      CAD_CJK_FONT: wqy-microhei.ttc
+      CAD_FONT_DIRS: /usr/share/fonts/truetype/dejavu:/usr/share/fonts/truetype/wqy
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install test fonts and dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core fonts-wqy-microhei
+          python -m pip install -r requirements.txt PyYAML
+      - name: Check skill metadata
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import yaml
+          lines = Path("SKILL.md").read_text(encoding="utf-8").splitlines()
+          if not lines or lines[0] != "---" or "---" not in lines[1:]:
+              raise SystemExit("SKILL.md needs frontmatter delimited by ---")
+          meta = yaml.safe_load("\n".join(lines[1:lines.index("---", 1)]))
+          if not isinstance(meta, dict) or meta.get("name") != "cad-coder":
+              raise SystemExit("Expected name: cad-coder")
+          if not isinstance(meta.get("description"), str) or not meta["description"].strip():
+              raise SystemExit("Missing skill description")
+          PY
+      - name: Run all tests
+        run: python -m unittest discover -s tests -v
+      - name: Build and verify review files
+        if: matrix.python-version == '3.12'
+        run: |
+          python examples/engineering_annotations.py ci-out
+          python tests/check_demo.py ci-out/engineering_annotations.dxf
+          for file in engineering_annotations.{dxf,png,pdf} inspection.json parameters.json; do
+            test -s "ci-out/$file"
+          done
+      - name: Save synthetic example for review
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v7
+        with:
+          name: engineering-annotations-open-fonts
+          path: ci-out/
+          if-no-files-found: error
+          retention-days: 7

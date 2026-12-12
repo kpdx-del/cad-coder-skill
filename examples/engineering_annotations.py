@@ -17,6 +17,7 @@ from sketch_helpers import (new_doc, dim_linear, chamfer_note, roughness_symbol,
 from typography import add_text, text_rect
 from sheet import draw_sheet
 from drawing_checks import assert_ready, audit_drawing, mark_course_view, audit_course_delivery
+from layout_checks import audit_required_segments
 from drawing_layout import choose_position, group_bounds
 from render_dxf import render_many
 
@@ -96,6 +97,9 @@ def build():
     # Intersection circle between the chamfer cone and the full cylinder.
     # Its side projection spans the post-chamfer diameter.
     m.add_line((ox+2,oy-15),(ox+2,oy+15))
+    # Each shoulder also projects across the adjacent smaller diameter.
+    m.add_line(shaft_profile[3], shaft_profile[-2])
+    m.add_line(shaft_profile[6], shaft_profile[9])
     slot(m,ox+7,oy,24,8)
     slot(m,ox+98,oy,20,6)
     dim_linear(m,shaft_profile[0],(ox+40,oy-15),shaft_profile[0][1]-(oy-40),
@@ -151,6 +155,9 @@ def main():
     if doc.audit().has_errors:
         raise AssertionError("DXF structural audit failed")
     report=audit_drawing(doc.modelspace(),chains=CHAINS)
+    report.extend(audit_required_segments(doc.modelspace(), [
+        ((165, 195), (165, 225)), ((215, 197.5), (215, 222.5)),
+    ]))
     layout = parameters()["course_layout"]
     pdf = path.with_suffix(".pdf")
     render_many(path, [path.with_suffix(".png"), pdf], paper=layout["paper"],

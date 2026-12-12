@@ -8,21 +8,36 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ezdxf
 from drawing_checks import audit_drawing, _segment_crosses_text
 from sketch_helpers import new_doc, dim_linear
-from typography import add_text
+from typography import add_text, register_font
+from ezdxf.fonts import fonts
 
 
 def overlaps(msp):
     return [i for i in audit_drawing(msp) if i["code"] == "TEXT_CENTERLINE_OVERLAP"]
 
 
+def historical_sheet(revision):
+    doc = ezdxf.readfile(ROOT / "benchmarks/codex-A1" / revision / "drawing.dxf")
+    style = doc.styles.get("CAD_TEXT")
+    if not fonts.font_manager.has_font(style.dxf.font):
+        # Frozen single-line MTEXT widths were laid out for ISOCP. Use a
+        # compatible monospaced test face in memory, never rewrite the DXF.
+        style.dxf.font = register_font("DejaVuSansMono.ttf")
+    return doc
+
+
 class TestCenterlineText(unittest.TestCase):
+    def test_wider_font_reintroduces_a_real_overlap(self):
+        doc = historical_sheet("02")
+        doc.styles.get("CAD_TEXT").dxf.font = register_font("DejaVuSans.ttf")
+        self.assertEqual([i["entity"] for i in overlaps(doc.modelspace())], ["C8"])
+
     def test_real_failed_and_corrected_sheets(self):
-        root = ROOT / "benchmarks/codex-A1"
-        bad = ezdxf.readfile(root / "01/drawing.dxf")
+        bad = historical_sheet("01")
         issues = overlaps(bad.modelspace())
         self.assertEqual(sorted(round(bad.entitydb[i["entity"]].get_measurement()) for i in issues), [6, 8, 40])
-        self.assertEqual(overlaps(ezdxf.readfile(root / "02/drawing.dxf").modelspace()), [])
-        other = ezdxf.readfile(root / "03/drawing.dxf")
+        self.assertEqual(overlaps(historical_sheet("02").modelspace()), [])
+        other = historical_sheet("03")
         self.assertEqual([other.entitydb[i["entity"]].get_measurement() for i in overlaps(other.modelspace())], [40])
 
     def test_finite_segments(self):

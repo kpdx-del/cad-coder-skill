@@ -67,7 +67,27 @@ python examples/engineering_annotations.py out
 python -m unittest discover -s tests -v
 ```
 
-需要安装可使用的 ISOCP (`isocp___.ttf`) 和仿宋 (`simfang.ttf`)，或显式选择自己有权使用的字体，并检查字符覆盖。自定义字体目录通过 `CAD_FONT_DIRS` 指定（多个目录用系统路径分隔符）。没有字体就报告缺项，不用替代字体掩盖。模板默认值仅为合成示例。
+新图和字体修订分别选择西文与中文字体。显式传入的 `font`、`cjk_font` 优先，其次读取 `CAD_TEXT_FONT`、`CAD_CJK_FONT`。均未指定时沿用 ISOCP (`isocp___.ttf`) 和仿宋 (`simfang.ttf`)。填写字体文件名，非系统目录用 `CAD_FONT_DIRS` 指定，多个目录用系统路径分隔符。缺少指定字体或字符时会报错。渲染已有 DXF 仍尊重图内样式。
+
+Ubuntu 没有工程字体时可用以下命令复测。字体变化会影响字宽和排版，正式交付前请换回题目指定字体重画并审图。
+
+```bash
+sudo apt-get install -y fonts-dejavu-core fonts-wqy-microhei
+export CAD_TEXT_FONT=DejaVuSans.ttf CAD_CJK_FONT=wqy-microhei.ttc
+python -m unittest discover -s tests -v
+python examples/engineering_annotations.py out
+```
+
+### 检查与更新本机技能
+
+在仓库根目录使用 Git 和 Python 执行以下命令。工具只跟随 [GitHub main](https://github.com/kpdx-del/cad-coder-skill/tree/main)，不会复制开发目录里的未发布改动。
+
+```bash
+python scripts/sync_skill.py --check
+python scripts/sync_skill.py --update
+```
+
+默认只读检查，返回 0 表示一致，1 表示未安装或版本有差异，2 表示受阻。只有 `--update` 会安装或快进更新 `$CODEX_HOME/skills/cad-coder`（默认 `~/.codex/skills/cad-coder`）。有本机改动、未跟踪文件、独立提交、来源或分支不符时停止。旧的手工复制目录没有 Git 历史，请先对照、备份并移出 skills 目录，再首次安装。更新后核对依赖，在新会话中验证入口。
 
 将此仓库安装到Codex skills目录后，通过 `cad-coder` 绘图或改错。主入口是 [SKILL.md](SKILL.md)，按需读取：
 
@@ -94,6 +114,10 @@ python scripts/render_dxf.py part.dxf part.pdf --paper A3 --scale 1
 `--scale 0.5` 表示1:2，图幅溢出明确报错。固定纸张支持 A0 至 A4，可指定横向或纵向。sheet.py 可画 A3/A4 横向或纵向装订式图框和180×56教学标题栏；固定纸张选项本身不自动画图框。已有整张图框覆盖幅面时使用 `--margin 0`，普通局部图默认10 mm页边距。
 
 ## 验证与边界
+
+[CI 工作流](.github/workflows/ci.yml) 在推送 main、提交 PR 或手动触发时，用 Ubuntu 24.04、Python 3.10 和 3.12 检查技能元数据并跑全部测试。3.12 额外生成合成阶梯轴，在 Actions 中保留 7 天的 DXF、PNG、PDF、参数和检查报告供人工复核。可在 [Actions](https://github.com/kpdx-del/cad-coder-skill/actions/workflows/ci.yml) 核对具体提交的结果。
+
+[阶梯轴独立用例](tests/check_demo.py) 按样例题面核对 10 个原生尺寸、19 个普通箭头的位置和 1 处基准替代，并重现历史图漏画的两条轴肩投影边。其他零件仍需按题面补充预期要素。检查报告没有错误也可能漏掉未声明的结构。
 
 行为测试覆盖参数不足、来源追溯、未确认建议、真实字宽、内外箭头、反向端点、共享箭头、断线、长框格、教材表3-3的连接错误、尺寸链、极限区间、修订副本保护及PDF实际图幅。另执行示例，重新读取DXF并检查整图/局部。
 

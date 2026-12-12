@@ -8,6 +8,17 @@ from ezdxf.fonts import fonts
 from fontTools.ttLib import TTFont
 
 
+def drawing_fonts(font=None, cjk_font=None):
+    """Use explicit settings before environment overrides and production defaults."""
+    if font is None:
+        font = os.environ.get("CAD_TEXT_FONT", "isocp___.ttf")
+    if cjk_font is None:
+        cjk_font = os.environ.get("CAD_CJK_FONT", "simfang.ttf")
+    if not str(font).strip() or not str(cjk_font).strip():
+        raise ValueError("CAD text and CJK font names must be nonempty")
+    return font, cjk_font
+
+
 @lru_cache(maxsize=32)
 def resolve_font(name):
     path = Path(name)

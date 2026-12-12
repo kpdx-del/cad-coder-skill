@@ -8,6 +8,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import ezdxf
+from check_demo import check_demo, missing_shoulders, SHOULDERS
 from drawing_checks import annotation_data
 from sketch_helpers import audit_required_arrows
 
@@ -33,6 +34,10 @@ def dimensions(doc):
 
 
 class TestP0Engineering(unittest.TestCase):
+    def test_released_shoulder_omissions(self):
+        old = ezdxf.readfile(ROOT / "examples/p0-review/engineering_annotations/engineering_annotations.dxf")
+        self.assertEqual(missing_shoulders(old), SHOULDERS)
+
     def test_old_failures_and_new_geometry(self):
         old = ezdxf.readfile(ROOT / "examples/review-20261127/engineering_annotations/engineering_annotations.dxf")
         self.assertEqual(attachment_and_ring(old), (False, False))
@@ -45,6 +50,7 @@ class TestP0Engineering(unittest.TestCase):
             new.saveas(path)
             new = ezdxf.readfile(path)
         self.assertEqual(attachment_and_ring(new), (True, True))
+        check_demo(new)
         self.assertEqual(dimensions(old), dimensions(new))
         diameter = next(e for e in new.modelspace().query("DIMENSION") if e.get_measurement() == 30)
         self.assertEqual(audit_required_arrows(diameter, (2,)), [])
@@ -64,6 +70,22 @@ class TestP0Engineering(unittest.TestCase):
                             min(e.dxf.start.x,e.dxf.end.x) <= min(a.x,b.x) and
                             max(e.dxf.start.x,e.dxf.end.x) >= max(a.x,b.x)
                             for e in block.query("LINE")))
+
+        # Corrupt just the saved entities, leaving the original declarations intact.
+        slot = next(e for e in new.modelspace().query("DIMENSION") if e.get_measurement() == 6)
+        slot.dxf.invisible = 1
+        with self.assertRaisesRegex(ValueError, "visible dimensions"):
+            check_demo(new)
+        slot.dxf.invisible = 0
+        layer = new.layers.get(slot.dxf.layer)
+        layer.off()
+        with self.assertRaisesRegex(ValueError, "visible dimensions"):
+            check_demo(new)
+        layer.on()
+        arrows = new.blocks[slot.dxf.geometry]
+        arrows.delete_entity(next(iter(arrows.query("INSERT"))))
+        with self.assertRaisesRegex(ValueError, "arrow tips"):
+            check_demo(new)
 
 
 if __name__ == "__main__":

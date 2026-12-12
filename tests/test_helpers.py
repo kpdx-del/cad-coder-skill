@@ -49,9 +49,9 @@ class TestDocument(unittest.TestCase):
         self.assertEqual(style.dxf.dimtxt, 3.5)
 
     def test_text_height_and_font(self):
-        doc = new_doc(text_height=5, font="simhei.ttf")
+        doc = new_doc(text_height=5, font="DejaVuSerif.ttf")
         self.assertEqual(doc.dimstyles.get("CAD_MM").dxf.dimtxt, 5)
-        self.assertEqual(doc.styles.get("CAD_TEXT").dxf.font, "simhei.ttf")
+        self.assertEqual(doc.styles.get("CAD_TEXT").dxf.font, "DejaVuSerif.ttf")
 
 
 class TestLinearDimension(unittest.TestCase):
